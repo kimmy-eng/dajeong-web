@@ -152,7 +152,7 @@
   .brand-name{font-size:1.24rem;font-weight:800;letter-spacing:-0.04em;color:var(--ink);}
   .brand-name span{color:var(--cobalt);}
   .brand-sub{font-size:.66rem;font-weight:700;letter-spacing:.18em;color:var(--muted-warm);text-transform:uppercase;}
-  .brand-logo{display:block;height:42px;width:auto;}
+  .brand-logo{display:block;height:46px;width:auto;flex:none;}
   /* official logo sits on a light pill so the orange/blue wordmark stays readable on the dark footer */
   .footer-logo{display:inline-block;background:#FFFFFF;padding:10px 16px;border-radius:12px;box-shadow:0 12px 26px -20px rgba(0,0,0,.95);}
   .footer-logo img{display:block;height:40px;width:auto;}
@@ -1142,7 +1142,7 @@
     :root{--header-h:66px;}
     body{font-size:16px;line-height:1.68;}
     .wrap{padding:0 20px;}
-    .brand-logo{height:38px;}
+    .brand-logo{height:40px;}
     .footer-logo{padding:8px 12px;}
     .footer-logo img{height:34px;}
     .value-grid{grid-template-columns:1fr;}

@@ -12,7 +12,10 @@
 <meta property="og:title" content="DJ Tutor 미니노트 — 5분 예습·복습 단어장">
 <meta property="og:description" content="DJ Tutor 수강생 무료 학습 프로그램. 원어민 발음으로 듣고 따라 말하고, 5분 테스트로 오늘의 스탬프를 받아요.">
 <meta property="og:url" content="https://dj-tutor.co.kr/study/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310233C'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%EB%8B%A4%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
 <style>
   /* ============================================================
      DJ Tutor 미니노트 — 디자인 토큰 (DJ Tutor 홈페이지와 같은 색·글꼴)
@@ -71,6 +74,7 @@
     display:flex;align-items:center;gap:14px;
   }
   .brand{display:inline-flex;align-items:center;gap:10px;flex:none;}
+  .brand-logo{display:block;height:44px;width:auto;flex:none;}
   .brand-mark{
     width:40px;height:40px;border-radius:12px;flex:none;
     background:linear-gradient(150deg,var(--ink) 0%,#1B3557 100%);
@@ -103,6 +107,7 @@
     .brand-mark{width:36px;height:36px;border-radius:11px;}
     .brand-initial{font-size:15px;}
     .brand-name{font-size:19px;}
+    .brand-logo{height:38px;}
     .home-link{padding:0 12px;font-size:15.5px;min-height:44px;}
   }
 
@@ -224,6 +229,11 @@
   .footer-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
   .footer-brand b{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em;}
   .footer-brand span{font-size:15.5px;color:#9FB3CA;}
+  .footer-logo{display:inline-block;background:#FFFFFF;padding:8px 12px;border-radius:12px;box-shadow:0 12px 26px -20px rgba(0,0,0,.95);}
+  .footer-logo img{display:block;height:34px;width:auto;}
+  @media (max-width:520px){
+    .footer-logo img{height:30px;}
+  }
   .footer-info{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15.5px;color:#8FA2B8;line-height:1.8;}
   .footer-info strong{color:#C8D6E6;}
   .footer-info a{color:#C8D6E6;text-decoration:underline;text-underline-offset:3px;}
@@ -583,11 +593,7 @@
 <header class="site-header">
   <div class="header-in">
     <a class="brand" href="/" aria-label="DJ Tutor 홈">
-      <span class="brand-mark" aria-hidden="true"><span class="brand-initial">DJ</span></span>
-      <span class="brand-text">
-        <span class="brand-name">DJ <span>Tutor</span></span>
-        <span class="brand-sub">다정 원격평생교육원</span>
-      </span>
+      <img class="brand-logo" src="../assets/brand/djtutor-logo-horizontal.png" alt="DJ Tutor 다정 원격평생교육원" width="639" height="200" decoding="async">
     </a>
     <span class="header-tag">DJ Tutor 미니노트</span>
     <a class="home-link" href="/">← DJ Tutor 홈으로</a>
@@ -647,8 +653,8 @@
     <footer class="site-footer">
       <div class="footer-in">
         <div class="footer-brand">
-          <b>DJ Tutor 미니노트</b>
-          <span>다정 원격평생교육원 · 5분 예습·복습 단어장</span>
+          <span class="footer-logo"><img src="../assets/brand/djtutor-logo-horizontal.png" alt="DJ Tutor 다정 원격평생교육원" width="639" height="200" loading="lazy" decoding="async"></span>
+          <span>DJ Tutor 미니노트 · 다정 원격평생교육원 · 5분 예습·복습 단어장</span>
         </div>
         <div class="footer-info">
           <span><strong>DJ Tutor · {{BIZ_NAME}}</strong></span>

@@ -86,13 +86,8 @@
   .mobile-bar .mb-info small{font-size:.78rem;}
   .mobile-bar .mb-info strong{font-size:.95rem;}
 
-  /* ---- 다정 워드마크 (로고 이미지 대신 글자) ---- */
-  .brand-initial{color:#fff;font-weight:900;font-size:.98rem;letter-spacing:.01em;line-height:1;}
-  .brand-name{font-size:1.24rem;letter-spacing:-.035em;}
-  .brand-name span{color:var(--cobalt);}
-  .brand-sub{font-size:.66rem;letter-spacing:.08em;}
-  .footer-logo-text{display:block;background:transparent;padding:0;box-shadow:none;color:#fff;font-size:1.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;}
-  .footer-logo-text small{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:#B6C6D8;text-transform:uppercase;}
+  /* ---- DJ Tutor 1번 로고(낙관 '다정' + DJ Tutor) 이미지 ---- */
+  /* .brand-logo / .footer-logo 크기·흰 알약 배경은 styles.css 의 Header·Footer 규칙에 있습니다. */
 
   /* ---- 평생교육이용권·지원 사업 섹션 ---- */
   .voucher{background:linear-gradient(180deg,#FFFFFF 0%,var(--ivory) 100%);}

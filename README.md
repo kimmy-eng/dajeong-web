@@ -13,6 +13,7 @@
 | `/` (`index.html`) | DJ Tutor 공식 홈페이지 (빌드 결과물, 커밋 포함) |
 | `/study/` (`study/index.html`) | **DJ Tutor 미니노트** — 매일 아침 갱신되는 주제 7개(성인용 필터 적용)를 실시간으로 읽는 학습 페이지 (빌드 결과물) |
 | `/assets/textbooks/*.webp` | 성인 교재 표지·첫 단원 맛보기 이미지 6종(30장) |
+| `/assets/brand/*` | DJ Tutor 로고(가로형·낙관 엠블럼)·파비콘·애플터치 아이콘 |
 
 ### 소스 (`src/`)
 
@@ -25,6 +26,19 @@
 | `src/sprite.svg` | 아이콘 SVG 스프라이트 |
 | `src/config.json` | 상담 링크·전화·이메일·학습 도우미 URL 등 한 곳에서 바꾸는 값 |
 | `src/sections/voucher.html` | **평생교육이용권·지원 사업 안내 컴포넌트** — 문구는 이 파일 한 곳만 고치면 됩니다 |
+
+### 브랜드 로고 자산 (`assets/brand/`)
+
+DJ Tutor **1번 로고**(전통 낙관 '다정' + DJ Tutor) — 흰 배경 원본 `downloads/djtutor-logo-option1.png` 에서 투명 배경으로 만들어 넣었습니다. (재생성 스크립트: `work/brand/make_assets.py`)
+
+| 파일 | 크기 | 용도 |
+|------|------|------|
+| `djtutor-logo-horizontal.png` | 639×200, 투명 | 헤더 `.brand-logo` · 푸터 흰 알약 `.footer-logo` |
+| `djtutor-logo-horizontal.webp` | 639×200, 투명 | 같은 그림 WebP |
+| `djtutor-seal.png` / `.webp` | 512×512, 투명 | 낙관 정사각 엠블럼(테두리 프레임 포함) |
+| `favicon-32.png` · `favicon.png`(48) · `favicon-64.png` · `favicon.ico` | 32/48/64 | 파비콘 — 낙관 안쪽 채움 사각형만 잘라 작은 크기에서도 '다정'이 또렷 |
+| `apple-touch-icon.png` | 180×180 | iOS 홈 화면 아이콘 — 흰 배경 + 여백 |
+| `downloads/djtutor-seal-profile.png` | 1024×1024 | 카카오톡 채널·인스타 프로필용 — 흰 배경 가운데 낙관(원형 크롭 안전) |
 
 ### 문구·연락처 바꾸기
 
