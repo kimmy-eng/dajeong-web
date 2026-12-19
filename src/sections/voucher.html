@@ -1,0 +1,70 @@
+  <!-- ============================================================
+       VoucherSection — 평생교육이용권·지원 사업 안내
+       문구는 이 파일 한 곳에서만 고칩니다. (src/sections/voucher.html)
+       고친 뒤 `python3 scripts/build.py` 를 실행하면 index.html 에 반영됩니다.
+       ※ 사용기관 등록 전이므로 "사용기관"이라고 단정하지 않고, 자격·금액·신청 방법을
+         약속하는 문구를 넣지 않습니다. (2026-12-19 결정)
+       ============================================================ -->
+  <section class="section voucher" id="voucher">
+    <div class="wrap">
+      <div class="voucher-card" data-reveal>
+        <div class="voucher-head">
+          <span class="eyebrow on-dark">Lifelong Education Support</span>
+          <h2>평생교육이용권·지원 사업 안내</h2>
+          <p class="voucher-lead">
+            DJ Tutor(다정 원격평생교육원)는 평생교육법에 따라 교육청에 등록된
+            <strong>성인 전용 원격평생교육시설</strong>입니다.
+            평생교육이용권(구 평생교육바우처)의 <strong>사용 가능 여부는 상담으로 안내</strong>해 드립니다.
+            지원 사업을 준비하시는 분은 수강 전에 상담으로 먼저 확인해 주세요.
+          </p>
+          <span class="voucher-badge">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            사용 가능 여부는 상담으로 안내해 드립니다
+          </span>
+        </div>
+
+        <div class="voucher-grid">
+          <article class="voucher-item">
+            <span class="voucher-num">01</span>
+            <h3>제도 안내</h3>
+            <p>
+              평생교육이용권·지원 사업은 해마다 대상과 기준이 달라집니다.
+              수강 전에 그해 최신 공고를 함께 확인해 드립니다.
+            </p>
+          </article>
+          <article class="voucher-item">
+            <span class="voucher-num">02</span>
+            <h3>사용 가능 여부</h3>
+            <p>
+              평생교육이용권 사용 가능 여부는 상담으로 안내해 드립니다.
+              확인되지 않은 내용은 안내하지 않습니다.
+            </p>
+          </article>
+          <article class="voucher-item">
+            <span class="voucher-num">03</span>
+            <h3>신청 방법</h3>
+            <p>
+              신청 기간과 방법은 상담으로 안내받으실 수 있습니다.
+              궁금한 점은 카카오톡이나 전화로 문의해 주세요.
+            </p>
+          </article>
+        </div>
+
+        <p class="voucher-note">
+          ※ 평생교육이용권(구 평생교육바우처)·지원 사업의 대상과 기준, 지원 내용은 해당 사업의 공고를 따릅니다.
+          이 페이지는 구체적인 지원 혜택을 약속하지 않습니다.
+        </p>
+
+        <div class="voucher-cta">
+          <a class="btn btn-kakao" href="{{KAKAO_URL}}" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#i-kakao"/></svg>
+            평생교육이용권 상담하기
+          </a>
+          <a class="btn btn-ghost-on-dark" href="tel:{{PHONE_TEL}}">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>
+            전화 상담 {{PHONE_DISPLAY}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
