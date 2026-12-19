@@ -1101,6 +1101,7 @@
   .footer-bottom .copy{letter-spacing:.01em;}
 
   /* ============ Mobile CTA bar ============ */
+  /* 첫 화면(히어로)에서는 숨기고, 히어로 CTA가 화면 위로 지나가면 .is-visible 로 부드럽게 올라옵니다. */
   .mobile-bar{
     display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
     background:rgba(255,255,255,.96);
@@ -1108,6 +1109,12 @@
     border-top:1px solid var(--line);
     padding:10px 14px calc(10px + env(safe-area-inset-bottom));
     box-shadow:0 -12px 30px -24px rgba(16,35,60,.5);
+    transform:translateY(100%);opacity:0;pointer-events:none;visibility:hidden;
+    transition:transform .25s ease,opacity .2s ease,visibility 0s linear .25s;
+  }
+  .mobile-bar.is-visible{
+    transform:translateY(0);opacity:1;pointer-events:auto;visibility:visible;
+    transition:transform .25s ease,opacity .2s ease,visibility 0s linear 0s;
   }
   .mobile-bar .mb-info{flex:1;line-height:1.3;}
   .mobile-bar .mb-info small{display:block;font-size:.7rem;color:var(--muted-warm);font-weight:600;}

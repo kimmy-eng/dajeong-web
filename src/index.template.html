@@ -1249,6 +1249,33 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Mobile CTA bar (히어로를 지나면 올라옴) ----------
+     첫 화면(스크롤 최상단)에서는 숨겨 두고, 히어로의 '카톡으로 1:1 상담' 버튼이
+     화면 위로 지나간 뒤부터 부드럽게 올라옵니다. 다시 올라가면 다시 숨겨집니다. */
+  var mobileBar = doc.querySelector(".mobile-bar");
+  var heroActions = doc.querySelector(".hero-actions");
+  if (mobileBar && heroActions) {
+    var setMobileBar = function (show) {
+      mobileBar.classList.toggle("is-visible", show);
+    };
+    setMobileBar(false);
+    if ("IntersectionObserver" in window) {
+      var barIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          setMobileBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        });
+      }, { threshold: 0 });
+      barIO.observe(heroActions);
+    } else {
+      var barOnScroll = function () {
+        setMobileBar(heroActions.getBoundingClientRect().bottom < 0);
+      };
+      window.addEventListener("scroll", barOnScroll, { passive: true });
+      window.addEventListener("resize", barOnScroll, { passive: true });
+      barOnScroll();
+    }
+  }
+
   /* ---------- Mobile nav ---------- */
   var toggle = doc.getElementById("navToggle");
   var menu = doc.getElementById("mobileMenu");
