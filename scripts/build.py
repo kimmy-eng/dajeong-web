@@ -33,6 +33,7 @@ def main() -> None:
         "{{PHONE_DISPLAY}}": cfg["phone_display"],
         "{{EMAIL}}": cfg["email"],
         "{{STUDY_URL}}": cfg["study_url"],
+        "{{TEXTBOOK_LEAD}}": cfg["textbook_lead"],
     }
     for key, value in replacements.items():
         html = html.replace(key, value)
