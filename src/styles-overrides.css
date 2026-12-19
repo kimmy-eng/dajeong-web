@@ -141,10 +141,10 @@
     .voucher-cta .btn{width:100%;}
   }
 
-  /* ---- 과정 6개: 3+3 배치 ---- */
-  .course-card:nth-child(4),.course-card:nth-child(5),.course-card:nth-child(6){grid-column:span 2;}
+  /* ---- 수강료 3개: 2+1 배치, 마지막 카드는 가운데 ---- */
+  .price-grid > .plan:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:100%;max-width:calc(50% - 10px);}
   @media (max-width:720px){
-    .course-card:nth-child(4),.course-card:nth-child(5),.course-card:nth-child(6){grid-column:auto;}
+    .price-grid > .plan:last-child:nth-child(odd){max-width:none;}
   }
 
   /* ---- 태그·각주도 17px 이상에 가깝게 ---- */
