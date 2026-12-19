@@ -11,6 +11,7 @@
 | 경로 | 내용 |
 |------|------|
 | `/` (`index.html`) | DJ Tutor 공식 홈페이지 (빌드 결과물, 커밋 포함) |
+| `/study/` (`study/index.html`) | **DJ Tutor 미니노트** — 매일 아침 갱신되는 주제 7개(성인용 필터 적용)를 실시간으로 읽는 학습 페이지 (빌드 결과물) |
 | `/assets/textbooks/*.webp` | 성인 교재 표지·첫 단원 맛보기 이미지 6종(30장) |
 
 ### 소스 (`src/`)
@@ -18,6 +19,7 @@
 | 파일 | 역할 |
 |------|------|
 | `src/index.template.html` | 본문 템플릿 (placeholder 포함) |
+| `src/study.template.html` | DJ Tutor 미니노트(`/study/`) 템플릿 — 홈·듣고 따라하기·5분 테스트·완료 화면 |
 | `src/styles.css` | `moretalk-web` 과 공유하는 디자인 토큰·컴포넌트 스타일 |
 | `src/styles-overrides.css` | 큰 글씨(본문 17px 이상)·DJ Tutor 워드마크·이용권 섹션 등 추가 스타일 |
 | `src/sprite.svg` | 아이콘 SVG 스프라이트 |
@@ -34,7 +36,7 @@
 python3 scripts/build.py
 ```
 
-`index.html` 이 다시 만들어집니다. (외부 라이브러리 없음, 런타임 빌드 불필요)
+`index.html` 이 다시 만들어집니다. `src/study.template.html` 이 있으면 `study/index.html` 도 함께 빌드됩니다. (외부 라이브러리 없음, 런타임 빌드 불필요)
 
 ### 레벨별 자체 스토리북 · 코믹북 (`src/index.template.html`)
 
@@ -49,6 +51,7 @@ python3 scripts/build.py
 - `src/config.json` 의 `study_data_url` 이 그 주소를 가리키고(→ `{{STUDY_DATA_URL}}`), 홈페이지 `#study` 의 `study-live` 블록이 이 JSON을 fetch 해 목록을 그립니다.
 - 성인 사이트에 맞지 않는 세트는 `src/config.json` 의 `study_adult_exclude_ids` (한 곳)에서 관리합니다 — 지금은 `["junior"]` (07 주니어·기초 생활 영단어). 나머지 주제는 같은 회차·같은 표현입니다.
 - 나중에 만들 DJ Tutor `/study/` 상세 페이지도 같은 공용 JSON을 그대로 읽으면 됩니다.
+- `study/index.html`(DJ Tutor 미니노트)은 런타임에 같은 JSON을 fetch 해 `study_adult_exclude_ids` 를 제외하고 그립니다. `dailyLatest` 는 "오늘 업데이트" 배지·배너로 강조합니다. `?set=daily`, `?set=<id>&day=<n>` 링크로 특정 회차를 바로 열 수 있고, 진행 상황(스탬프·체크)과 설정은 `localStorage` 의 `djtutor_study_v1` · `djtutor_study_prefs_v1` 에 따로 저장합니다(모어톡 미니노트와 분리).
 
 ## 배포
 
