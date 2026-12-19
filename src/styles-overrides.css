@@ -7,7 +7,7 @@
   /* ---- 큰 글씨·고대비 (노안 배려: 본문 최소 17px 이상, 버튼 크게) ---- */
   html{font-size:18px;}
   body{font-size:1.02rem;line-height:1.78;color:var(--ink);}
-  h1,h2,h3,h4{letter-spacing:-0.03em;}
+  h1,h2,h3,h4{letter-spacing:-0.03em;word-break:keep-all;}
   p{color:#46546A;}
   .lead{font-size:clamp(1.1rem,1.5vw,1.24rem);color:#3E4D63;}
   .section-head p{font-size:1.08rem;color:#46546A;}
