@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DJ Tutor 디제이 튜터 | 다정 원격평생교육원 — 성인 1:1 화상영어</title>
-<meta name="description" content="성인 1:1 화상영어 DJ Tutor(다정 원격평생교육원). 성인 생활영어·비즈니스·어학시험 대비·성인 스토리북 자체 교재, 필리핀 선생님 1:1 수업, 수업 30분 전 DJ Tutor 미니노트 알림 문자, 4주 횟수제 수강료, 평생교육이용권·지원 사업 상담 안내.">
+<meta name="description" content="성인 1:1 화상영어 DJ Tutor(다정 원격평생교육원). 성인 생활영어·비즈니스·어학시험 대비·성인 스토리북 자체 교재, 필리핀 선생님 1:1 수업, 수업 30분 전 DJ Tutor 미니노트 알림 문자, 4주 횟수제 수강료.">
 <link rel="canonical" href="https://dj-tutor.co.kr/">
 <meta name="theme-color" content="#10233C">
 <meta property="og:type" content="website">
@@ -466,6 +466,23 @@
   .bl-editions li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:.88rem;line-height:1.7;color:var(--ink-soft);word-break:keep-all;}
   .bl-editions .bl-ed-name{flex:none;font-size:.76rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
   .bl-editions li:last-child .bl-ed-name{color:#96620B;background:var(--amber-soft);}
+
+  /* 교재 라인업(간결) + 더 보기 토글 + 단계별 첫 유닛 미리보기 */
+  .bl-lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;}
+  .bl-chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 15px;}
+  .bl-chip-k{flex:none;font-size:.74rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
+  .bl-chip strong{font-size:1rem;color:var(--ink);letter-spacing:-0.02em;word-break:keep-all;}
+  .bl-chip-v{font-size:.86rem;color:var(--muted);word-break:keep-all;}
+  .bl-more-wrap{margin-top:18px;display:flex;}
+  .bl-more-btn{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;max-width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:.95rem;font-weight:800;letter-spacing:-0.02em;cursor:pointer;transition:background-color .2s ease,transform .2s ease;}
+  .bl-more-btn small{font-size:.82rem;font-weight:600;opacity:.82;}
+  .bl-more-btn svg{width:16px;height:16px;transition:transform .25s ease;}
+  .bl-more-btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .bl-more-btn:hover{background:#1B3558;transform:translateY(-2px);}
+  .tb-preview{margin-top:clamp(16px,2vw,22px);}
+  .tb-preview[hidden]{display:none;}
+  .tb-preview-lead{font-size:.95rem;line-height:1.8;color:var(--ink-soft);word-break:keep-all;margin:0 0 4px;}
+  .tb-preview-lead strong{color:var(--ink);}
 
   /* 교재 첫 단원 맛보기 */
   .tb-sampler{
@@ -1219,7 +1236,7 @@
   }
 /* ============================================================
      Dajeong 원격평생교육원 추가 스타일
-     (moretalk-web 디자인 토큰을 그대로 쓰고, 다정 브랜드·바우처 섹션·큰 글씨만 더합니다)
+     (moretalk-web 디자인 토큰을 그대로 쓰고, 다정 브랜드·큰 글씨만 더합니다)
      ============================================================ */
 
   /* ---- 큰 글씨·고대비 (노안 배려: 본문 최소 17px 이상, 버튼 크게) ---- */
@@ -1252,6 +1269,12 @@
   .bl-editions li{font-size:.97rem;}
   .bl-editions .bl-ed-name{font-size:.86rem;}
   .tb-lead{font-size:1.02rem;}
+  .bl-chip strong{font-size:1.04rem;}
+  .bl-chip-v{font-size:.94rem;}
+  .bl-chip-k{font-size:.84rem;}
+  .bl-more-btn{font-size:1.02rem;padding:14px 24px;}
+  .bl-more-btn small{font-size:.88rem;}
+  .tb-preview-lead{font-size:1.02rem;}
   .tb-for{font-size:.95rem;}
   .tb-open{font-size:.95rem;}
   .tb-badge{font-size:.86rem;}
@@ -1306,53 +1329,6 @@
 
   /* ---- DJ Tutor 1번 로고(낙관 '다정' + DJ Tutor) 이미지 ---- */
   /* .brand-logo / .footer-logo 크기·흰 알약 배경은 styles.css 의 Header·Footer 규칙에 있습니다. */
-
-  /* ---- 평생교육이용권·지원 사업 섹션 ---- */
-  .voucher{background:linear-gradient(180deg,#FFFFFF 0%,var(--ivory) 100%);}
-  .voucher-card{
-    position:relative;overflow:hidden;
-    background:linear-gradient(150deg,var(--ink) 0%,#17365E 100%);
-    border-radius:var(--radius-lg);
-    padding:clamp(28px,4.6vw,56px);
-    box-shadow:var(--shadow-lg);
-  }
-  .voucher-card::after{
-    content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;
-    background:radial-gradient(circle,rgba(240,163,43,.22) 0%,rgba(240,163,43,0) 70%);pointer-events:none;
-  }
-  .voucher-head{position:relative;max-width:820px;}
-  .voucher-head .eyebrow{font-size:.86rem;margin-bottom:18px;}
-  .voucher-card h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:16px;}
-  .voucher-lead{color:#D6E2F0;font-size:1.1rem;line-height:1.8;word-break:keep-all;}
-  .voucher-lead strong{color:#fff;}
-  .voucher-badge{
-    display:inline-flex;align-items:center;gap:9px;margin-top:20px;
-    padding:11px 20px;border-radius:999px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-    color:#FFE0A8;font-size:.98rem;font-weight:700;letter-spacing:-.02em;
-  }
-  .voucher-badge svg{width:18px;height:18px;flex:none;}
-  .voucher-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;}
-  .voucher-item{
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
-    border-radius:var(--radius-sm);padding:22px 22px 24px;
-  }
-  .voucher-num{display:inline-block;font-size:.84rem;font-weight:800;letter-spacing:.12em;color:#FFD18A;margin-bottom:8px;}
-  .voucher-item h3{color:#fff;font-size:1.14rem;margin-bottom:8px;}
-  .voucher-item p{color:#C9D6E6;font-size:.98rem;line-height:1.75;word-break:keep-all;}
-  .voucher-note{position:relative;margin-top:22px;color:#9FB3CA;font-size:.95rem;line-height:1.7;word-break:keep-all;}
-  .voucher-cta{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
-  .btn-ghost-on-dark{
-    background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.32);
-  }
-  .btn-ghost-on-dark:hover{background:rgba(255,255,255,.16);transform:translateY(-2px);}
-
-  @media (max-width:820px){
-    .voucher-grid{grid-template-columns:1fr;}
-  }
-  @media (max-width:520px){
-    .voucher-cta .btn{width:100%;}
-  }
 
   /* ---- 수강료 3개: 2+1 배치, 마지막 카드는 가운데 ---- */
   .price-grid > .plan:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:100%;max-width:calc(50% - 10px);}
@@ -1512,7 +1488,6 @@
       <a href="#teacher">선생님</a>
       <a href="#pricing">수강료</a>
       <a href="#study">미니노트</a>
-      <a href="#voucher">이용권</a>
       <a href="#faq" class="nav-faq">자주 묻는 질문</a>
     </nav>
 
@@ -1536,7 +1511,6 @@
     <a class="m-link" href="#teacher">선생님 <span>TEACHERS</span></a>
     <a class="m-link" href="#pricing">수강료 <span>PRICING</span></a>
     <a class="m-link" href="#study">미니노트 <span>MINI NOTE</span></a>
-    <a class="m-link" href="#voucher">평생교육이용권 <span>SUPPORT</span></a>
     <a class="m-link" href="#faq">자주 묻는 질문 <span>FAQ</span></a>
     <div class="m-cta">
       <a class="btn btn-kakao btn-block" href="https://pf.kakao.com/_xcjpZX" target="_blank" rel="noopener noreferrer">
@@ -1565,8 +1539,8 @@
         </p>
 
         <div class="hero-pills">
-          <span>성인 맞춤 자체 교재</span>
-          <span>필리핀 선생님 1:1</span>
+          <span>목적에 맞는 체계적인 맞춤 교재</span>
+          <span>실력 있는 다정한 필리핀 선생님</span>
           <span>4주 횟수제 수강료</span>
         </div>
 
@@ -1628,7 +1602,7 @@
 
         <div class="float-card fc-1">
           <span class="fc-icon"><svg><use href="#i-clock"/></svg></span>
-          <div>수업 30분 전<small>오늘 배울 DJ Tutor 미니노트 문자</small></div>
+          <div>수업 30분 전<small>현재 학습 단원·기사 미니노트 전송</small></div>
         </div>
         <div class="float-card fc-2">
           <span class="fc-icon"><svg><use href="#i-s-news"/></svg></span>
@@ -1693,10 +1667,10 @@
             <span class="value-num">04</span>
           </div>
           <h3>1:1 밀착 수업과 3개월 평가서</h3>
-          <span class="value-tag mint">수업 중 즉각 교정</span>
+          <span class="value-tag mint">수업 집중 · 예습·복습 미니노트</span>
           <p>
-            매 수업의 어휘와 문장 구성을 <strong>그 자리에서 교정</strong>해 드리고, 이해가 멈추지 않게 이끕니다.
-            수업 후 따로 피드백지를 쓰는 대신 수업 준비에 집중하고, 3개월에 한 번 평가서를 보내드립니다.
+            선생님은 피드백 쓰느라 수업 집중을 놓치는 대신 <strong>온전히 수업에 집중</strong>해, 어휘와 문장 구성을 <strong>그 자리에서 꼼꼼히 교정</strong>해 드립니다.
+            그 대신 매 수업 전 <strong>예습·복습용 미니노트</strong>를 보내드리고, 3개월마다 평가서로 성장을 확인하실 수 있습니다.
           </p>
         </article>
       </div>
@@ -1787,128 +1761,77 @@
         </article>
       </div>
 
-      <div class="book-line" data-reveal>
+      <div class="book-line" data-reveal id="books">
         <span class="bl-eyebrow">Textbooks</span>
-        <h3>DJ Tutor 자체 제작 교재</h3>
+        <h3>DJ Tutor 자체 제작 교재 라인업</h3>
         <p class="bl-lead">
           교재는 학습 목적과 레벨에 맞추어 다양하고 체계적으로 준비되어 있습니다.
         </p>
 
-        <div class="bl-grid">
-          <article class="bl-card">
-            <div class="bl-top">
-              <h4>성인 생활영어</h4>
-              <span class="bl-num">01</span>
-            </div>
-            <span class="bl-who">레벨별 · 왕초보부터 중급까지</span>
-            <ul class="bl-tags">
-              <li>Lv.1 왕초보</li>
-              <li>Lv.2 중급</li>
-              <li>일상 표현</li>
-            </ul>
-            <p class="bl-desc">
-              인사·날씨·시간·음식처럼 소소한 일상 주제부터, 이유와 감정을 덧붙여
-              조금 더 길게 말하는 연습까지. 지금 레벨에 맞는 교재에서 출발합니다.
-            </p>
-          </article>
+        <ul class="bl-lineup" aria-label="DJ Tutor 자체 제작 교재 라인업">
+          <li class="bl-chip"><span class="bl-chip-k">생활영어</span><strong>성인 생활영어</strong><span class="bl-chip-v">Lv.1 · Lv.2</span></li>
+          <li class="bl-chip"><span class="bl-chip-k">비즈니스</span><strong>비즈니스 영어</strong><span class="bl-chip-v">Lv.1 ~ Lv.3</span></li>
+          <li class="bl-chip"><span class="bl-chip-k">어학시험</span><strong>어학시험 대비</strong><span class="bl-chip-v">OPIc · 토익스피킹 · IELTS</span></li>
+          <li class="bl-chip"><span class="bl-chip-k">스토리북</span><strong>성인 스토리북</strong><span class="bl-chip-v">Vol.1 · Vol.2</span></li>
+          <li class="bl-chip"><span class="bl-chip-k">레벨별</span><strong>자체 스토리북 · 코믹북</strong><span class="bl-chip-v">Level 1 ~ Level 7</span></li>
+        </ul>
 
-          <article class="bl-card">
-            <div class="bl-top">
-              <h4>비즈니스 영어</h4>
-              <span class="bl-num">02</span>
-            </div>
-            <span class="bl-who">직장인 · Lv.1~3</span>
-            <ul class="bl-tags">
-              <li>회의</li>
-              <li>이메일</li>
-              <li>발표·협상</li>
-            </ul>
-            <p class="bl-desc">
-              회의 시작하기부터 협상·발표까지 레벨별로 단계적으로 다룹니다.
-              업무에서 바로 쓰는 표현으로 구성했습니다.
-            </p>
-          </article>
-
-          <article class="bl-card">
-            <div class="bl-top">
-              <h4>어학시험 대비</h4>
-              <span class="bl-num">03</span>
-            </div>
-            <span class="bl-who">OPIc · 토익스피킹 · IELTS</span>
-            <ul class="bl-tags">
-              <li>답변 구조</li>
-              <li>모범 답안</li>
-              <li>시험일 맞춤</li>
-            </ul>
-            <p class="bl-desc">
-              시험마다 다른 답변 구조를 잡고, 모범 답안으로 소리 내어 연습합니다.
-              목표 점수와 시험일에 맞춰 범위를 정합니다.
-            </p>
-          </article>
-
-          <article class="bl-card">
-            <div class="bl-top">
-              <h4>성인 스토리북 Vol.1·Vol.2</h4>
-              <span class="bl-num">04</span>
-            </div>
-            <span class="bl-who">명작으로 읽고 말하기</span>
-            <ul class="bl-tags">
-              <li>세계명작 소설 12편</li>
-              <li>감상 말하기</li>
-              <li>요약 빈칸 복습</li>
-            </ul>
-            <p class="bl-desc">
-              오페라의 유령·레 미제라블·지킬과 하이드·위대한 개츠비·오만과 편견 등
-              익숙한 명작을 영어로 읽고, 읽은 장면을 자기 말로 다시 말합니다.
-            </p>
-          </article>
+        <div class="bl-more-wrap">
+          <button type="button" class="bl-more-btn" id="textbookMoreBtn" aria-expanded="false" aria-controls="textbookPreview">
+            <span class="bl-more-label">더 보기</span>
+            <small>단계별 첫 유닛 보기</small>
+            <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="tb-sampler lv-sampler" id="level-books" data-reveal>
-        <div class="tb-head">
-          <div class="tb-head-main">
-            <span class="tb-eyebrow">Storybooks &amp; Comic Books</span>
-            <h3>레벨별 자체 스토리북 · 코믹북</h3>
-            <p class="tb-lead">
-              같은 레벨이면 이야기의 길이와 어휘도 그 레벨에 맞춥니다.
-              Level 1은 짧은 문장으로 시작하는 첫 읽기, 위로 갈수록 문장이 길어지고 어휘가 넓어집니다.
-              그림과 말풍선으로 읽는 DJ Tutor 자체 코믹북도 같은 레벨 기준으로 만들고, 마지막 장에서는 핵심 단어와 말하기 질문으로 정리합니다.
-              카드를 누르면 표지와 첫 장을 크게 볼 수 있습니다.
-            </p>
+      <div class="tb-preview" id="textbookPreview" hidden>
+        <p class="tb-preview-lead" data-reveal>
+          <strong>단계별 첫 유닛 미리보기</strong> — 카드를 누르면 표지와 첫 유닛을 크게 보고, 지금 레벨에 맞는 교재를 고르실 수 있습니다.
+        </p>
+
+        <div class="tb-sampler lv-sampler" id="level-books" data-reveal>
+          <div class="tb-head">
+            <div class="tb-head-main">
+              <span class="tb-eyebrow">Storybooks &amp; Comic Books</span>
+              <h3>레벨별 자체 스토리북 · 코믹북</h3>
+              <p class="tb-lead">
+                같은 레벨이면 이야기의 길이와 어휘도 그 레벨에 맞춥니다.
+                Level 1은 짧은 문장으로 시작하는 첫 읽기, 위로 갈수록 문장이 길어지고 어휘가 넓어집니다.
+                그림과 말풍선으로 읽는 DJ Tutor 자체 코믹북도 같은 레벨 기준입니다.
+              </p>
+            </div>
+            <span class="tb-count" id="levelCount">Level 1 ~ Level 7</span>
           </div>
-          <span class="tb-count" id="levelCount">Level 1 ~ Level 7</span>
-        </div>
 
-        <div class="tb-tabs" role="group" aria-label="스토리북 · 코믹북 보기">
-          <button type="button" class="tb-tab" data-lv-filter="all" aria-pressed="true">전체</button>
-          <button type="button" class="tb-tab" data-lv-filter="story" aria-pressed="false">스토리북</button>
-          <button type="button" class="tb-tab" data-lv-filter="comic" aria-pressed="false">코믹북</button>
-        </div>
-
-        <div class="tb-grid lv-grid" id="levelGrid"></div>
-        <p class="lv-more">🔜 Level 1~7 신간 스토리북·코믹북이 계속 추가됩니다</p>
-        <p class="tb-note">레벨 구분은 DJ Tutor 자체 제작 기준입니다. 카드를 누르면 표지와 첫 장을 크게 볼 수 있습니다.</p>
-      </div>
-
-      <div class="tb-sampler" id="purpose-textbooks" data-reveal>
-        <div class="tb-head">
-          <div class="tb-head-main">
-            <span class="tb-eyebrow">Textbook Sampler</span>
-            <h3>목적별 교재 첫 단원 맛보기</h3>
-            <p class="tb-lead">
-              회화·비즈니스·어학시험 교재를 고르기 전에 표지와 첫 단원을 그대로 펼쳐 보세요.
-              문장 길이와 단어 수준을 직접 확인하고, 지금 목적에 맞는 교재를 고르시면 됩니다.
-            </p>
+          <div class="tb-tabs" role="group" aria-label="스토리북 · 코믹북 보기">
+            <button type="button" class="tb-tab" data-lv-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="tb-tab" data-lv-filter="story" aria-pressed="false">스토리북</button>
+            <button type="button" class="tb-tab" data-lv-filter="comic" aria-pressed="false">코믹북</button>
           </div>
-          <span class="tb-count" id="samplerCount">교재 4종 · 표지 + 첫 단원</span>
+
+          <div class="tb-grid lv-grid" id="levelGrid"></div>
+          <p class="lv-more">🔜 Level 1~7 신간 스토리북·코믹북이 계속 추가됩니다</p>
+          <p class="tb-note">레벨 구분은 DJ Tutor 자체 제작 기준입니다.</p>
         </div>
 
-        <div class="tb-filters" role="group" aria-label="교재 분류">
-          <button type="button" class="tb-filter" data-filter="all" aria-pressed="true">전체</button>
-          <button type="button" class="tb-filter" data-filter="conv" aria-pressed="false">성인 생활영어</button>
-          <button type="button" class="tb-filter" data-filter="biz" aria-pressed="false">비즈니스 · 시험</button>
-        </div>
+        <div class="tb-sampler" id="purpose-textbooks" data-reveal>
+          <div class="tb-head">
+            <div class="tb-head-main">
+              <span class="tb-eyebrow">Textbook Sampler</span>
+              <h3>목적별 교재 첫 단원 맛보기</h3>
+              <p class="tb-lead">
+                회화·비즈니스·어학시험 교재의 표지와 첫 단원을 펼쳐 보세요.
+              </p>
+            </div>
+            <span class="tb-count" id="samplerCount">교재 4종 · 표지 + 첫 단원</span>
+          </div>
+
+          <div class="tb-filters" role="group" aria-label="교재 분류">
+            <button type="button" class="tb-filter" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="tb-filter" data-filter="conv" aria-pressed="false">성인 생활영어</button>
+            <button type="button" class="tb-filter" data-filter="biz" aria-pressed="false">비즈니스 · 시험</button>
+          </div>
 
         <div class="tb-grid" id="samplerGrid">
           <button type="button" class="tb-card" data-tb="every-lv1" data-group="conv" aria-haspopup="dialog">
@@ -1964,8 +1887,9 @@
           </button>
 
         </div>
-
-        <p class="tb-note">교재 이미지는 실제 교재의 일부 페이지를 그대로 담았습니다. 카드를 누르면 첫 단원부터 크게 볼 수 있습니다.</p>
+          <p class="tb-note">교재 이미지는 실제 교재의 일부 페이지를 그대로 담았습니다.</p>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -2216,7 +2140,7 @@
         </div>
         <p class="lead">
           모두 필리핀 선생님이며 대부분 여성 선생님입니다.
-          실력 좋은 선생님만 가려 선발하고, 희망 시간에 수업이 가능한 담당 선생님으로 정해 정규 수업에서 바뀌지 않습니다.
+          실력 있는 선생님만 가려 선발하며, 체험 수업부터 희망 시간에 가능한 선생님을 배정해, 정규 수업까지 같은 선생님과 이어집니다.
         </p>
       </div>
 
@@ -2506,77 +2430,6 @@
     </div>
   </section>
 
-<!-- ============================================================
-       VoucherSection — 평생교육이용권·지원 사업 안내
-       문구는 이 파일 한 곳에서만 고칩니다. (src/sections/voucher.html)
-       고친 뒤 `python3 scripts/build.py` 를 실행하면 index.html 에 반영됩니다.
-       ※ 기관 지정 전이므로 이용권 사용을 단정하지 않고, 자격·금액·신청 방법을
-         약속하는 문구를 넣지 않습니다. (2026-12-19 결정)
-       ============================================================ -->
-  <section class="section voucher" id="voucher">
-    <div class="wrap">
-      <div class="voucher-card" data-reveal>
-        <div class="voucher-head">
-          <span class="eyebrow on-dark">Lifelong Education Support</span>
-          <h2>평생교육이용권·지원 사업 안내</h2>
-          <p class="voucher-lead">
-            DJ Tutor(다정 원격평생교육원)는 평생교육법에 따라 교육청에 등록된
-            <strong>원격평생교육시설</strong>입니다.
-            평생교육이용권(구 평생교육바우처)의 <strong>사용 가능 여부는 상담으로 안내</strong>해 드립니다.
-            지원 사업을 준비하시는 분은 수강 전에 상담으로 먼저 확인해 주세요.
-          </p>
-          <span class="voucher-badge">
-            <svg aria-hidden="true"><use href="#i-shield"/></svg>
-            사용 가능 여부는 상담으로 안내해 드립니다
-          </span>
-        </div>
-
-        <div class="voucher-grid">
-          <article class="voucher-item">
-            <span class="voucher-num">01</span>
-            <h3>제도 안내</h3>
-            <p>
-              평생교육이용권·지원 사업은 해마다 대상과 기준이 달라집니다.
-              수강 전에 그해 최신 공고를 함께 확인해 드립니다.
-            </p>
-          </article>
-          <article class="voucher-item">
-            <span class="voucher-num">02</span>
-            <h3>사용 가능 여부</h3>
-            <p>
-              평생교육이용권 사용 가능 여부는 상담으로 안내해 드립니다.
-              확인되지 않은 내용은 안내하지 않습니다.
-            </p>
-          </article>
-          <article class="voucher-item">
-            <span class="voucher-num">03</span>
-            <h3>신청 방법</h3>
-            <p>
-              신청 기간과 방법은 상담으로 안내받으실 수 있습니다.
-              궁금한 점은 카카오톡이나 전화로 문의해 주세요.
-            </p>
-          </article>
-        </div>
-
-        <p class="voucher-note">
-          ※ 평생교육이용권(구 평생교육바우처)·지원 사업의 대상과 기준, 지원 내용은 해당 사업의 공고를 따릅니다.
-          이 페이지는 구체적인 지원 혜택을 약속하지 않습니다.
-        </p>
-
-        <div class="voucher-cta">
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_xcjpZX" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true"><use href="#i-kakao"/></svg>
-            평생교육이용권 상담하기
-          </a>
-          <a class="btn btn-ghost-on-dark" href="tel:+821065535090">
-            <svg aria-hidden="true"><use href="#i-phone"/></svg>
-            전화 상담 010-6553-5090
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ FAQ ============ -->
   <section class="section faq" id="faq">
     <div class="wrap faq-grid">
@@ -2736,21 +2589,6 @@
           </div>
         </div>
 
-        <div class="acc-item">
-          <button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq9" id="faq9-btn">
-            <span class="q-text"><span class="q" aria-hidden="true">Q</span>평생교육이용권으로 수강할 수 있나요?</span>
-            <span class="acc-icon" aria-hidden="true"><svg><use href="#i-chevron"/></svg></span>
-          </button>
-          <div class="acc-panel" id="faq9" role="region" aria-labelledby="faq9-btn">
-            <div>
-              <p class="acc-body">
-                평생교육이용권(구 평생교육바우처) <strong>사용 가능 여부는 상담으로 안내</strong>해 드립니다.
-                해마다 대상과 기준이 달라지므로, 상담 때 그해 최신 공고를 함께 확인해 드립니다.
-                자세한 내용은 <a class="hl" href="#voucher"><strong>평생교육이용권·지원 사업 안내</strong></a>를 참고해 주세요.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -2809,7 +2647,6 @@
         <ul>
           <li><a href="#process">수강 절차</a></li>
           <li><a href="#pricing">수강료</a></li>
-          <li><a href="#voucher">평생교육이용권 · 지원 사업</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
           <li><a href="https://pf.kakao.com/_xcjpZX" target="_blank" rel="noopener noreferrer">카톡 상담</a></li>
         </ul>
@@ -3122,6 +2959,22 @@
     });
   }
   lvInit();
+
+  /* ---------- 교재 라인업 '더 보기' — 단계별 첫 유닛 미리보기 토글 ---------- */
+  var tbMoreBtn = doc.getElementById("textbookMoreBtn");
+  var tbPreview = doc.getElementById("textbookPreview");
+  if (tbMoreBtn && tbPreview) {
+    tbMoreBtn.addEventListener("click", function () {
+      var willOpen = tbPreview.hasAttribute("hidden");
+      if (willOpen) tbPreview.removeAttribute("hidden");
+      else tbPreview.setAttribute("hidden", "");
+      tbMoreBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      var lbl = tbMoreBtn.querySelector(".bl-more-label");
+      if (lbl) lbl.textContent = willOpen ? "접기" : "더 보기";
+      var note = tbMoreBtn.querySelector("small");
+      if (note) note.textContent = willOpen ? "단계별 첫 유닛 접기" : "단계별 첫 유닛 보기";
+    });
+  }
 
   /* ---------- 성인 교재 첫 단원 맛보기 ---------- */
   var TB_TARGET = {

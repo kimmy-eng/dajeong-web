@@ -2,7 +2,7 @@
 """dajeong-web 정적 사이트 빌드.
 
 src/index.template.html + src/styles.css + src/styles-overrides.css + src/sprite.svg
-+ src/sections/voucher.html + src/config.json  ->  index.html
++ src/config.json  ->  index.html
 src/study.template.html + src/config.json       ->  study/index.html  (DJ Tutor 미니노트)
 
 사용:
@@ -52,12 +52,10 @@ def main() -> None:
     styles = (SRC / "styles.css").read_text(encoding="utf-8").strip()
     overrides = (SRC / "styles-overrides.css").read_text(encoding="utf-8").strip()
     sprite = (SRC / "sprite.svg").read_text(encoding="utf-8").strip()
-    voucher = (SRC / "sections" / "voucher.html").read_text(encoding="utf-8").strip()
 
     html = template
     html = html.replace("{{STYLES}}", styles + "\n" + overrides)
     html = html.replace("{{SPRITE}}", sprite)
-    html = html.replace("{{VOUCHER_SECTION}}", voucher)
     html = apply_replacements(html, repl, "index.html")
 
     out = ROOT / "index.html"

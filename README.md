@@ -22,10 +22,9 @@
 | `src/index.template.html` | 본문 템플릿 (placeholder 포함) |
 | `src/study.template.html` | DJ Tutor 미니노트(`/study/`) 템플릿 — 홈·듣고 따라하기·5분 테스트·완료 화면 |
 | `src/styles.css` | `moretalk-web` 과 공유하는 디자인 토큰·컴포넌트 스타일 |
-| `src/styles-overrides.css` | 큰 글씨(본문 17px 이상)·DJ Tutor 워드마크·이용권 섹션 등 추가 스타일 |
+| `src/styles-overrides.css` | 큰 글씨(본문 17px 이상)·DJ Tutor 워드마크 등 추가 스타일 |
 | `src/sprite.svg` | 아이콘 SVG 스프라이트 |
 | `src/config.json` | 상담 링크·전화·이메일·학습 도우미 URL 등 한 곳에서 바꾸는 값 |
-| `src/sections/voucher.html` | **평생교육이용권·지원 사업 안내 컴포넌트** — 문구는 이 파일 한 곳만 고치면 됩니다 |
 
 ### 브랜드 로고 자산 (`assets/brand/`)
 
@@ -43,14 +42,18 @@ DJ Tutor **1번 로고**(전통 낙관 '다정' + DJ Tutor) — 흰 배경 원�
 ### 문구·연락처 바꾸기
 
 1. 상담 카카오 채널·전화·미니노트 주소: `src/config.json` 수정
-2. 평생교육이용권 안내 문구: `src/sections/voucher.html` 수정
-3. 빌드:
+2. 빌드:
 
 ```bash
 python3 scripts/build.py
 ```
 
 `index.html` 이 다시 만들어집니다. `src/study.template.html` 이 있으면 `study/index.html` 도 함께 빌드됩니다. (외부 라이브러리 없음, 런타임 빌드 불필요)
+
+### 교재 라인업과 단계별 첫 유닛 미리보기 (`src/index.template.html`)
+
+- `#curriculum` 안의 교재 소개(`#books`)는 **라인업만 간결하게** 보여 줍니다(`.bl-lineup` — 성인 생활영어, 비즈니스, 어학시험, 성인 스토리북, 레벨별 스토리북·코믹북).
+- `더 보기` 버튼(`#textbookMoreBtn`)을 누르면 `#textbookPreview` 가 열리며, 아래의 `#level-books` · `#purpose-textbooks` 에서 **단계별·목적별 첫 유닛**을 카드로 보고 `#tbModal` 로 크게 볼 수 있습니다(실제 이미지가 있는 교재만 표시).
 
 ### 레벨별 자체 스토리북 · 코믹북 (`src/index.template.html`)
 
@@ -80,9 +83,6 @@ GitHub `kimmy-eng/dajeong-web` 에 푸시하면 Vercel 프로젝트가 자동으
 - **'전용' 단어·2:1 표기 금지** (2026-12-19 Kimmy님 확정): 사이트 어디에도 "전용"이라는
   단어를 쓰지 않고, 대표 문구는 "성인 1:1 화상영어"입니다. 수업은 **1:1만** 운영하므로
   2:1(2인·소수 그룹) 과정·수강료·문구를 넣지 않습니다.
-- **평생교육이용권**: 사용기관 등록 전이므로 "사용기관"이라고 단정하지 않습니다.
-  "사용 가능 여부는 상담으로 안내" 수준의 중립 문구만 둡니다.
-- 금지 문구: `누구나 무료`, `전액 무료`, `내일배움카드 사용 가능`, `평생교육바우처 카드`
-  (카드 이름은 `NH농협 채움카드`).
+- 금지 문구: `누구나 무료`, `전액 무료`, `내일배움카드 사용 가능`.
 - 시설 신고증의 교육과정·학습비와 홈페이지 강좌·수강료 표를 일치시켜 두었습니다.
   도메인 변경 시 천안교육지원청 시설 변경신고가 필요합니다.

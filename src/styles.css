@@ -449,6 +449,23 @@
   .bl-editions .bl-ed-name{flex:none;font-size:.76rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
   .bl-editions li:last-child .bl-ed-name{color:#96620B;background:var(--amber-soft);}
 
+  /* 교재 라인업(간결) + 더 보기 토글 + 단계별 첫 유닛 미리보기 */
+  .bl-lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;}
+  .bl-chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 15px;}
+  .bl-chip-k{flex:none;font-size:.74rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
+  .bl-chip strong{font-size:1rem;color:var(--ink);letter-spacing:-0.02em;word-break:keep-all;}
+  .bl-chip-v{font-size:.86rem;color:var(--muted);word-break:keep-all;}
+  .bl-more-wrap{margin-top:18px;display:flex;}
+  .bl-more-btn{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;max-width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:.95rem;font-weight:800;letter-spacing:-0.02em;cursor:pointer;transition:background-color .2s ease,transform .2s ease;}
+  .bl-more-btn small{font-size:.82rem;font-weight:600;opacity:.82;}
+  .bl-more-btn svg{width:16px;height:16px;transition:transform .25s ease;}
+  .bl-more-btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .bl-more-btn:hover{background:#1B3558;transform:translateY(-2px);}
+  .tb-preview{margin-top:clamp(16px,2vw,22px);}
+  .tb-preview[hidden]{display:none;}
+  .tb-preview-lead{font-size:.95rem;line-height:1.8;color:var(--ink-soft);word-break:keep-all;margin:0 0 4px;}
+  .tb-preview-lead strong{color:var(--ink);}
+
   /* 교재 첫 단원 맛보기 */
   .tb-sampler{
     margin-top:clamp(20px,2.6vw,30px);
