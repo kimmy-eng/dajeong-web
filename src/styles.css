@@ -614,7 +614,7 @@
     .tb-badge{font-size:.7rem;padding:4px 10px;}
   }
 
-  /* ============ Signature: made by More Talk ============ */
+  /* ============ Signature: made for DJ Tutor ============ */
   .signature{background:var(--ivory);}
   .signature .section-head{margin-bottom:clamp(30px,4vw,44px);}
   .signature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
