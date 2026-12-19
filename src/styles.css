@@ -524,6 +524,26 @@
   .tb-card:hover .tb-open svg{transform:translateX(3px);}
   .tb-note{margin-top:14px;font-size:.84rem;color:var(--muted);}
 
+  /* 레벨별 자체 스토리북 · 코믹북 (기존 tb-card 구성요소 재사용) */
+  .lv-sampler .tb-grid{margin-top:18px;}
+  .lv-card .tb-badge.lv-badge{color:#fff;background:var(--ink);font-size:.74rem;}
+  .lv-card.is-soon{background:var(--ivory);border-style:dashed;cursor:default;}
+  .lv-card.is-soon:hover{transform:none;box-shadow:none;border-color:var(--line);}
+  .lv-card.is-soon .tb-stack{background:var(--ivory);}
+  .lv-card.is-soon .tb-stack::before{display:none;}
+  .lv-card.is-soon .tb-badge.lv-badge{color:var(--muted);background:#E9EEF6;}
+  .lv-card.is-soon .tb-name{color:var(--muted);}
+  .lv-soon{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    font-size:.86rem;font-weight:800;letter-spacing:.14em;color:var(--muted);white-space:nowrap;
+  }
+  @media (max-width:520px){
+    /* 큰 글씨(본문 17px 이상) 원칙 유지 — 카드는 한 칸, '준비 중' 카드의 빈 그림 영역만 줄인다 */
+    .lv-card.is-soon .tb-stack{aspect-ratio:auto;height:84px;}
+  }
+
   /* 교재 맛보기 모달 */
   .tb-lock{overflow:hidden;}
   .tb-modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:clamp(10px,2.4vw,28px);}

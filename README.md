@@ -36,6 +36,20 @@ python3 scripts/build.py
 
 `index.html` 이 다시 만들어집니다. (외부 라이브러리 없음, 런타임 빌드 불필요)
 
+### 레벨별 자체 스토리북 · 코믹북 (`src/index.template.html`)
+
+- 홈페이지 `#curriculum` 안의 `LEVEL_BOOKS` 상수표 한 곳에서 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다.
+- 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315).
+- 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
+- DJ Tutor 자체 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png` 에서 뽑았습니다.
+
+### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
+
+- 데이터 원본은 `moretalk-web/study/sets/topics.json` (`schema: moretalk.daily-topics.v1`) — 매일 08:30 갱신되는 주제 세트 01~08을 그대로 내보낸 **두 사이트 공용 한 벌**입니다.
+- `src/config.json` 의 `study_data_url` 이 그 주소를 가리키고(→ `{{STUDY_DATA_URL}}`), 홈페이지 `#study` 의 `study-live` 블록이 이 JSON을 fetch 해 목록을 그립니다.
+- 성인 사이트에 맞지 않는 세트는 `src/config.json` 의 `study_adult_exclude_ids` (한 곳)에서 관리합니다 — 지금은 `["junior"]` (07 주니어·기초 생활 영단어). 나머지 주제는 같은 회차·같은 표현입니다.
+- 나중에 만들 DJ Tutor `/study/` 상세 페이지도 같은 공용 JSON을 그대로 읽으면 됩니다.
+
 ## 배포
 
 Vercel 정적 사이트로 호스팅합니다 (`vercel.json` 의 `cleanUrls: true`).

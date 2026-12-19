@@ -151,3 +151,43 @@
   .bl-tags li,.plan-foot,.price-foot,.bl-editions .bl-ed-name{font-size:.95rem;}
   .course-tags span,.study-tags span,.t-tags span,.value-tag,.sg-tag{font-size:.9rem;}
   .study-cta .study-cta-note{font-size:.95rem;}
+
+
+  /* ---- DJ Tutor 미니노트 · 매일 아침 갱신 주제 (공용 데이터로 불러오는 목록) ---- */
+  .lv-soon{font-size:.95rem;}
+  .lv-card.is-soon .tb-for{font-size:.95rem;}
+  .study-live{
+    margin-top:clamp(28px,4vw,40px);
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:clamp(22px,3vw,34px);box-shadow:var(--shadow-sm);
+  }
+  .study-live-head .eyebrow{margin-bottom:10px;}
+  .study-live h3{font-size:clamp(1.12rem,2vw,1.34rem);letter-spacing:-0.03em;margin:0 0 8px;}
+  .study-live-lead{font-size:1.02rem;line-height:1.8;color:var(--ink-soft);word-break:keep-all;max-width:720px;}
+  .study-live-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;}
+  .study-live-item{
+    display:flex;align-items:center;gap:12px;
+    background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:14px 16px;
+  }
+  .study-live-ic{
+    width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:var(--mint-soft);font-size:1.3rem;line-height:1;
+  }
+  .study-live-body{display:grid;gap:2px;min-width:0;flex:1;}
+  .study-live-body b{font-size:1.02rem;letter-spacing:-0.02em;color:var(--ink);}
+  .study-live-sub{font-size:.92rem;color:var(--muted);line-height:1.55;word-break:keep-all;}
+  .study-live-num{flex:none;font-size:.9rem;font-weight:700;color:var(--ink-soft);text-align:right;line-height:1.5;}
+  .study-live-num em{
+    display:inline-block;font-style:normal;font-size:.82rem;font-weight:800;color:var(--mint-deep);
+    background:var(--mint-soft);border-radius:999px;padding:2px 9px;margin-left:4px;
+  }
+  .study-live-meta{margin-top:14px;font-size:.95rem;color:var(--muted);word-break:keep-all;}
+  .study-live-status{grid-column:1 / -1;font-size:1rem;color:var(--muted);padding:8px 2px;}
+  @media (max-width:820px){
+    .study-live-list{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .study-live-item{flex-wrap:wrap;}
+    .study-live-num{width:100%;text-align:left;padding-left:56px;}
+  }

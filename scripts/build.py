@@ -33,6 +33,8 @@ def main() -> None:
         "{{PHONE_DISPLAY}}": cfg["phone_display"],
         "{{EMAIL}}": cfg["email"],
         "{{STUDY_URL}}": cfg["study_url"],
+        "{{STUDY_DATA_URL}}": cfg["study_data_url"],
+        "{{STUDY_ADULT_EXCLUDE_JSON}}": json.dumps(cfg.get("study_adult_exclude_ids", []), ensure_ascii=False),
         "{{TEXTBOOK_LEAD}}": cfg["textbook_lead"],
     }
     for key, value in replacements.items():
