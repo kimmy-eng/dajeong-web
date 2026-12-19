@@ -1,6 +1,6 @@
-# DJ Tutor (다정 원격평생교육원) — 홈페이지
+# 다정 화상영어 (다정 원격평생교육원) — 홈페이지
 
-성인 1:1 화상영어 **DJ Tutor(디제이 튜터)** 의 정적 웹사이트입니다.
+성인 1:1 화상영어 **다정 화상영어**의 정적 웹사이트입니다. (홈페이지 브랜드명은 다정 화상영어, `/study/` 미니노트 안의 브랜드명은 DJ Tutor 미니노트 그대로 유지)
 모어톡 홈페이지(`moretalk-web`)와 같은 디자인 토큰·구성으로 만들었고, **성인 과정과 성인 교재만** 다룹니다.
 
 - 새 도메인(예정): `https://dj-tutor.co.kr` — `<link rel="canonical">` 에만 넣어 두었습니다.
@@ -10,10 +10,10 @@
 
 | 경로 | 내용 |
 |------|------|
-| `/` (`index.html`) | DJ Tutor 공식 홈페이지 (빌드 결과물, 커밋 포함) |
+| `/` (`index.html`) | 다정 화상영어 홈페이지 (빌드 결과물, 커밋 포함) |
 | `/study/` (`study/index.html`) | **DJ Tutor 미니노트** — 매일 아침 갱신되는 주제 7개(성인용 필터 적용)를 실시간으로 읽는 학습 페이지 (빌드 결과물) |
-| `/assets/textbooks/*.webp` | 성인 교재 표지·첫 단원 맛보기 이미지 6종(30장) |
-| `/assets/brand/*` | DJ Tutor 로고(가로형·낙관 엠블럼)·파비콘·애플터치 아이콘 |
+| `/assets/textbooks/*.webp` | 성인 교재 표지·첫 단원 맛보기 이미지 7종 |
+| `/assets/brand/*` | 다정 화상영어 홈페이지 로고(`dajeong-logo-horizontal.*`)와 DJ Tutor 미니노트 로고(`djtutor-logo-horizontal.*`)·낙관 엠블럼·파비콘·애플터치 아이콘 |
 
 ### 소스 (`src/`)
 
@@ -22,18 +22,18 @@
 | `src/index.template.html` | 본문 템플릿 (placeholder 포함) |
 | `src/study.template.html` | DJ Tutor 미니노트(`/study/`) 템플릿 — 홈·듣고 따라하기·5분 테스트·완료 화면 |
 | `src/styles.css` | `moretalk-web` 과 공유하는 디자인 토큰·컴포넌트 스타일 |
-| `src/styles-overrides.css` | 큰 글씨(본문 17px 이상)·DJ Tutor 워드마크 등 추가 스타일 |
+| `src/styles-overrides.css` | 큰 글씨(본문 17px 이상)·다정 화상영어 워드마크 등 추가 스타일 |
 | `src/sprite.svg` | 아이콘 SVG 스프라이트 |
 | `src/config.json` | 상담 링크·전화·이메일·학습 도우미 URL 등 한 곳에서 바꾸는 값 |
 
 ### 브랜드 로고 자산 (`assets/brand/`)
 
-DJ Tutor **1번 로고**(전통 낙관 '다정' + DJ Tutor) — 흰 배경 원본 `downloads/djtutor-logo-option1.png` 에서 투명 배경으로 만들어 넣었습니다. (재생성 스크립트: `work/brand/make_assets.py`)
+**1번 로고**(전통 낙관 '다정') — 흰 배경 원본 `downloads/djtutor-logo-option1.png` 에서 투명 배경으로 만들었습니다. (원본 자산 재생성: `work/brand/make_assets.py`)
 
 | 파일 | 크기 | 용도 |
 |------|------|------|
-| `djtutor-logo-horizontal.png` | 639×200, 투명 | 헤더 `.brand-logo` · 푸터 흰 알약 `.footer-logo` |
-| `djtutor-logo-horizontal.webp` | 639×200, 투명 | 같은 그림 WebP |
+| `dajeong-logo-horizontal.png` / `.webp` | 710×200, 투명 | **홈페이지** 헤더 `.brand-logo` · 푸터 흰 알약 `.footer-logo` — 낙관 '다정' + `다정 화상영어` + `다정 원격평생교육원` (스크립트: `work/brand/make_dajeong_logo.py`) |
+| `djtutor-logo-horizontal.png` / `.webp` | 639×200, 투명 | **`/study/` DJ Tutor 미니노트** 헤더·푸터 |
 | `djtutor-seal.png` / `.webp` | 512×512, 투명 | 낙관 정사각 엠블럼(테두리 프레임 포함) |
 | `favicon-32.png` · `favicon.png`(48) · `favicon-64.png` · `favicon.ico` | 32/48/64 | 파비콘 — 낙관 안쪽 채움 사각형만 잘라 작은 크기에서도 '다정'이 또렷 |
 | `apple-touch-icon.png` | 180×180 | iOS 홈 화면 아이콘 — 흰 배경 + 여백 |
@@ -52,17 +52,16 @@ python3 scripts/build.py
 
 ### 교재 라인업과 단계별 첫 유닛 미리보기 (`src/index.template.html`)
 
-- `#curriculum` 안의 교재 소개(`#books`)는 **라인업만 간결하게** 보여 줍니다(`.bl-lineup` — 성인 생활영어, 비즈니스, 어학시험, 성인 스토리북, 레벨별 스토리북·코믹북).
-- `더 보기` 버튼(`#textbookMoreBtn`)을 누르면 `#textbookPreview` 가 열리며, 아래의 `#level-books` · `#purpose-textbooks` 에서 **단계별·목적별 첫 유닛**을 카드로 보고 `#tbModal` 로 크게 볼 수 있습니다(실제 이미지가 있는 교재만 표시).
+- `#curriculum` 안의 교재 소개(`#books`)는 **라인업만 간결하게** 보여 줍니다(`.bl-lineup` — 생활영어, 비즈니스, 어학시험, 스토리북, 코믹북 5종 칩).
+- `더 보기` 버튼(`#textbookMoreBtn`)을 누르면 `#textbookPreview` 가 열리며, **하나의 통합 탭**(`전체 / 스토리북 / 코믹북 / 생활·비즈니스·시험`)과 **하나의 카드 그리드**(`#textbookGrid`, 실제 이미지가 있는 교재 7종)로 첫 유닛을 보여 줍니다. 카드를 누르면 `#tbModal` 로 크게 봅니다.
 
-### 레벨별 자체 스토리북 · 코믹북 (`src/index.template.html`)
+### 교재 미리보기 데이터 (`src/index.template.html`)
 
-- 홈페이지 `#curriculum` 안의 `#level-books` 한 섹션에서 스토리북과 코믹북을 함께 보여 줍니다. 상단 탭 **전체 / 스토리북 / 코믹북**(`.tb-tab[data-lv-filter]`)으로 필터하고, 카드 배지(`스토리북 · Level N` / `코믹북 · Level N`)로 구분합니다. 지금 열린 카드는 스토리북 2권 + 코믹북 1권 = 3장(데스크톱 3열 한 줄)입니다.
-- `LEVEL_BOOKS` 상수표 한 곳에서 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다.
+- `LEVEL_BOOKS` 상수표 한 곳에서 스토리북·코믹북을 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다. 지금 열린 카드는 성인 스토리북 2권 + 코믹북 1권이고, 목적별 카드 4종(생활영어 Lv.1·Lv.2, 비즈니스, 어학시험)과 함께 한 그리드에 표시됩니다.
 - "준비 중" 카드는 만들지 않고 그리드 아래 한 줄 안내 바(`.lv-more` — `🔜 Level 1~7 신간 스토리북·코믹북이 계속 추가됩니다`)로만 알립니다. 새 레벨 이미지가 들어오면 `LV_AUTO` 가 `lvBuild()` 를 다시 불러 카드가 자동으로 추가됩니다(레벨 순 정렬, 탭 필터 유지).
 - 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315).
 - 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
-- DJ Tutor 자체 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png` 에서 뽑았습니다.
+- 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png` 에서 뽑았습니다.
 
 ### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
 

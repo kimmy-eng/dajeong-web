@@ -541,7 +541,7 @@
   .tb-card:hover .tb-open svg{transform:translateX(3px);}
   .tb-note{margin-top:14px;font-size:.84rem;color:var(--muted);}
 
-  /* 레벨별 자체 스토리북 · 코믹북 — 한 섹션 (전체 / 스토리북 / 코믹북 탭) */
+  /* 교재 미리보기 — 통합 탭 (전체 / 스토리북 / 코믹북 / 생활·비즈니스·시험) */
   .lv-sampler .tb-grid{margin-top:18px;}
   .tb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px;}
   .tb-tab{
@@ -650,7 +650,7 @@
     .tb-badge{font-size:.7rem;padding:4px 10px;}
   }
 
-  /* ============ Signature: made for DJ Tutor ============ */
+  /* ============ Signature: made for 다정 화상영어 ============ */
   .signature{background:var(--ivory);}
   .signature .section-head{margin-bottom:clamp(30px,4vw,44px);}
   .signature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}

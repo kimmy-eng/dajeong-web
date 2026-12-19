@@ -92,7 +92,7 @@
   .mobile-bar .mb-info small{font-size:.78rem;}
   .mobile-bar .mb-info strong{font-size:.95rem;}
 
-  /* ---- DJ Tutor 1번 로고(낙관 '다정' + DJ Tutor) 이미지 ---- */
+  /* ---- 다정 화상영어 1번 로고(낙관 '다정' + 다정 화상영어) 이미지 ---- */
   /* .brand-logo / .footer-logo 크기·흰 알약 배경은 styles.css 의 Header·Footer 규칙에 있습니다. */
 
   /* ---- 수강료 3개: 2+1 배치, 마지막 카드는 가운데 ---- */
@@ -109,6 +109,8 @@
 
   /* ---- DJ Tutor 미니노트 · 매일 아침 갱신 주제 (공용 데이터로 불러오는 목록) ---- */
   .tb-tab{font-size:.95rem;padding:12px 20px;}
+  .tb-tabs{align-items:center;}
+  .tb-tabs .tb-count{margin-left:auto;}
   .lv-more{font-size:.95rem;}
   .study-live{
     margin-top:clamp(28px,4vw,40px);
