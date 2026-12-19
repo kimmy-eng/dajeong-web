@@ -524,24 +524,23 @@
   .tb-card:hover .tb-open svg{transform:translateX(3px);}
   .tb-note{margin-top:14px;font-size:.84rem;color:var(--muted);}
 
-  /* 레벨별 자체 스토리북 · 코믹북 (기존 tb-card 구성요소 재사용) */
+  /* 레벨별 자체 스토리북 · 코믹북 — 한 섹션 (전체 / 스토리북 / 코믹북 탭) */
   .lv-sampler .tb-grid{margin-top:18px;}
-  .lv-card .tb-badge.lv-badge{color:#fff;background:var(--ink);font-size:.74rem;}
-  .lv-card.is-soon{background:var(--ivory);border-style:dashed;cursor:default;}
-  .lv-card.is-soon:hover{transform:none;box-shadow:none;border-color:var(--line);}
-  .lv-card.is-soon .tb-stack{background:var(--ivory);}
-  .lv-card.is-soon .tb-stack::before{display:none;}
-  .lv-card.is-soon .tb-badge.lv-badge{color:var(--muted);background:#E9EEF6;}
-  .lv-card.is-soon .tb-name{color:var(--muted);}
-  .lv-soon{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;
-    background:#fff;border:1px solid var(--line);
-    font-size:.86rem;font-weight:800;letter-spacing:.14em;color:var(--muted);white-space:nowrap;
+  .tb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px;}
+  .tb-tab{
+    display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:700;
+    color:var(--ink-soft);background:var(--ivory);border:1px solid var(--line);
+    border-radius:999px;padding:9px 18px;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
   }
-  @media (max-width:520px){
-    /* 큰 글씨(본문 17px 이상) 원칙 유지 — 카드는 한 칸, '준비 중' 카드의 빈 그림 영역만 줄인다 */
-    .lv-card.is-soon .tb-stack{aspect-ratio:auto;height:84px;}
+  .tb-tab:hover{background:#fff;border-color:#CDD8E8;}
+  .tb-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .lv-card .tb-badge.lv-badge{color:#fff;background:var(--ink);font-size:.74rem;}
+  .lv-card[data-lv-kind="comic"] .tb-badge.lv-badge{background:#B26A08;}
+  .lv-more{
+    display:flex;align-items:center;gap:8px;margin-top:16px;
+    background:var(--ivory);border:1px dashed var(--line);border-radius:var(--radius-sm);
+    padding:12px 16px;font-size:.88rem;font-weight:700;color:var(--ink-soft);word-break:keep-all;
   }
 
   /* 교재 맛보기 모달 */

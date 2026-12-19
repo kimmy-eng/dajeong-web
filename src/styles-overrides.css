@@ -149,8 +149,8 @@
 
 
   /* ---- DJ Tutor 미니노트 · 매일 아침 갱신 주제 (공용 데이터로 불러오는 목록) ---- */
-  .lv-soon{font-size:.95rem;}
-  .lv-card.is-soon .tb-for{font-size:.95rem;}
+  .tb-tab{font-size:.95rem;padding:12px 20px;}
+  .lv-more{font-size:.95rem;}
   .study-live{
     margin-top:clamp(28px,4vw,40px);
     background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);
