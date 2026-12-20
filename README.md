@@ -57,11 +57,11 @@ python3 scripts/build.py
 
 ### 교재 미리보기 데이터 (`src/index.template.html`)
 
-- `LEVEL_BOOKS` 상수표 한 곳에서 스토리북·코믹북을 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다. 지금 열린 카드는 성인 스토리북 2권 + 코믹북 1권이고, 목적별 카드 4종(생활영어 Lv.1·Lv.2, 비즈니스, 어학시험)과 함께 한 그리드에 표시됩니다.
+- `LEVEL_BOOKS` 상수표 한 곳에서 스토리북·코믹북을 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다. 지금 열린 카드는 스토리북 5권(Level 1·2·6·7) + 코믹북 5권(Level 3~7)이고, 목적별 카드 6종(생활영어 Lv.1·Lv.2, 비즈니스 Lv.1~3, 어학시험)과 함께 한 그리드에 표시됩니다. (2026-12-20 정식 코믹북 L3~L7 오픈 — 기존 Level 4 시범본 카드는 정식 L4 맥베스의 중립 표지로 교체했습니다.)
 - "준비 중" 카드는 만들지 않고 그리드 아래 한 줄 안내 바(`.lv-more` — `🔜 Level 1~7 신간 스토리북·코믹북이 계속 추가됩니다`)로만 알립니다. 새 레벨 이미지가 들어오면 `LV_AUTO` 가 `lvBuild()` 를 다시 불러 카드가 자동으로 추가됩니다(레벨 순 정렬, 탭 필터 유지).
 - 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315).
 - 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
-- 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png` 에서 뽑았습니다.
+- 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북 시범본은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png`, 정식 코믹북 L3~L7 은 `work/comicbook/neutralize_2026-12-20.py` 로 원본 PDF 의 브랜드 영역(표지 워드마크·헤더·꼬리말)만 지운 `work/comicbook/neutral_l3_l7/<slug>/p01·02·13.png` 에서 뽑았습니다.
 
 ### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
 
