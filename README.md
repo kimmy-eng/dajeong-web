@@ -62,6 +62,7 @@ python3 scripts/build.py
 - 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315).
 - 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
 - 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북 시범본은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png`, 정식 코믹북 L3~L7 은 `work/comicbook/neutralize_2026-12-20.py` 로 원본 PDF 의 브랜드 영역(표지 워드마크·헤더·꼬리말)만 지운 `work/comicbook/neutral_l3_l7/<slug>/p01·02·13.png` 에서 뽑았습니다.
+- 수강료 상단(`#pricing .section-head`): 1줄 안내 + 3열 표(`.tuition-table` — 수업 횟수 | 4주 총 횟수 | 변경·보강) + 1줄 안내(`.tuition-note`). 값: 주1회→4회→`—`(규정 미지정), 주2회→8회→2회, 주3회→12회→3회, 주5회→20회→4회. 스타일은 `src/styles-overrides.css` 끝에 있습니다.
 
 ### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
 
