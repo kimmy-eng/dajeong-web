@@ -236,7 +236,7 @@
         <h2>레벨과 목적에 맞춰 고르는 수업</h2>
         <p>
           지금의 레벨과 목표에 맞춰 고르세요.
-          왕초보 생활영어에서 비즈니스·어학시험, 스토리북·코믹북까지 성인 과정을 준비했습니다.
+          왕초보 생활영어에서 비즈니스·어학시험, 스토리북·코믹북, 영문 기사까지 성인 과정을 준비했습니다.
         </p>
         <p class="curriculum-sub">
           <strong>체계적인 수업에 성인 맞춤 콘텐츠를 더했습니다</strong>
@@ -312,6 +312,19 @@
           <p class="course-desc">
             세계 명작과 전래동화를 레벨에 맞춰 읽고 감상을 말합니다. 그림과 말풍선으로 읽는
             코믹북도 같은 레벨 기준으로 함께 합니다. 줄거리를 아는 이야기라 표현에 더 집중할 수 있습니다.
+          </p>
+        </article>
+
+        <article class="course-card" data-reveal>
+          <div class="course-top">
+            <span class="course-ic"><svg aria-hidden="true"><use href="#i-c-news"/></svg></span>
+            <span class="course-num">06</span>
+          </div>
+          <h3>영문 기사</h3>
+          <p class="course-en">NEWS &amp; ARTICLES</p>
+          <div class="course-tags"><span>중급~고급</span><span>시사·이슈</span><span>토론·프리톡</span></div>
+          <p class="course-desc">
+            국내외 주요 영문 뉴스와 최신 기사를 읽고, 핵심 어휘로 내 생각을 영어로 말하는 수업입니다.
           </p>
         </article>
       </div>
@@ -516,13 +529,12 @@
           <h3>다정 화상영어 미니노트에 매일 쌓이는 주제</h3>
           <p class="study-live-lead">
             매일 아침 새 회차가 추가되는 단어장을 <strong>다정 화상영어 미니노트</strong>에서 그대로 보실 수 있습니다.
-            아래 목록과 숫자도 매일 자동으로 새로워집니다.
+            아래 목록도 매일 자동으로 새로워집니다.
           </p>
         </div>
         <ul class="study-live-list" id="studyLiveList" aria-live="polite">
           <li class="study-live-status">다정 화상영어 미니노트를 불러오는 중…</li>
         </ul>
-        <p class="study-live-meta" id="studyLiveMeta"></p>
       </div>
     </div>
   </section>
@@ -788,7 +800,7 @@
         <div class="price-note price-note-table">
           <span class="pn-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
           <div>
-            <strong>변경 · 보강 안내</strong>
+            <strong>보강 · 임시 시간 변경 안내</strong>
             <div class="pn-table-wrap">
               <table class="pn-table">
                 <caption class="sr-only">변경 · 보강 기준</caption>
@@ -1585,7 +1597,6 @@
   var DJ_STUDY_ADULT_EXCLUDE = {{STUDY_ADULT_EXCLUDE_JSON}};
   var studyLiveBox = doc.getElementById("study-live");
   var studyLiveList = doc.getElementById("studyLiveList");
-  var studyLiveMeta = doc.getElementById("studyLiveMeta");
   var studyLiveStarted = false;
 
   function studyLiveEsc(v) {
@@ -1598,12 +1609,8 @@
     var exclude = DJ_STUDY_ADULT_EXCLUDE || [];
     var adult = sets.filter(function (s) { return exclude.indexOf(s.id) === -1; });
     var latest = (data && data.dailyLatest) || null;
-    var totalDays = 0, totalItems = 0;
     var html = "";
     adult.forEach(function (s) {
-      var days = (s.days && s.days.length) || s.dayCount || 0;
-      var items = typeof s.itemCount === "number" ? s.itemCount : (s.items ? s.items.length : 0);
-      totalDays += days; totalItems += items;
       var isLatest = latest && latest.setId === s.id;
       html += '<li class="study-live-item">' +
         '<span class="study-live-ic" aria-hidden="true">' + studyLiveEsc(s.icon || "📘") + '</span>' +
@@ -1611,17 +1618,11 @@
           '<b>' + studyLiveEsc(s.title || s.short || s.id) + '</b>' +
           '<span class="study-live-sub">' + studyLiveEsc(s.sub || "") + '</span>' +
         '</span>' +
-        '<span class="study-live-num">Day ' + days + '회차 · ' + items + '개 표현' +
-          (isLatest ? ' <em>오늘 업데이트</em>' : '') +
-        '</span>' +
+        (isLatest ? '<span class="study-live-num"><em>오늘 업데이트</em></span>' : '') +
       '</li>';
     });
     if (!html) html = '<li class="study-live-status">지금은 보여 드릴 주제가 없습니다.</li>';
     studyLiveList.innerHTML = html;
-    if (studyLiveMeta) {
-      studyLiveMeta.textContent = "성인용 주제 " + adult.length + "개 · 총 " + totalDays + "회차 · 표현 " + totalItems + "개" +
-        (data && data.generatedAt ? " · " + data.generatedAt + " 기준" : "");
-    }
   }
 
   function loadStudyLive() {

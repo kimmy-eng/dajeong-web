@@ -31,7 +31,7 @@
     </symbol>
     <symbol id="i-c-news" viewBox="0 0 64 64">
       <rect x="6" y="12" width="36" height="40" rx="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3"/>
-      <rect x="13" y="20" width="12" height="11" rx="2.5" fill="currentColor" fill-opacity="".5" stroke="none"/>
+      <rect x="13" y="20" width="12" height="11" rx="2.5" fill="currentColor" fill-opacity=".5" stroke="none"/>
       <path d="M31 21h5M31 27h5M13 38h22M13 44h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
       <circle cx="45" cy="40" r="10" fill="none" stroke="currentColor" stroke-width="3"/>
       <path d="M52.5 47.5 58 53" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
