@@ -77,6 +77,8 @@
   .eyebrow.mint{color:var(--mint-deep);background:var(--mint-soft);}
   .eyebrow.amber{color:#96620B;background:var(--amber-soft);}
   .eyebrow.on-dark{color:#9FD9FF;background:rgba(255,255,255,.09);}
+  .offer .eyebrow.trial-badge{font-size:1rem;padding:9px 18px;gap:7px;align-items:center;letter-spacing:.08em;}
+  .offer .eyebrow.trial-badge b{font-size:1.1em;font-weight:800;letter-spacing:-0.01em;color:#fff;}
   h1,h2,h3,h4{line-height:1.32;letter-spacing:-0.035em;font-weight:800;}
   h1{font-size:clamp(2.05rem,4.5vw,3.6rem);}
   h2{font-size:clamp(1.65rem,3.2vw,2.5rem);}
@@ -449,13 +451,14 @@
   .bl-editions .bl-ed-name{flex:none;font-size:.76rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
   .bl-editions li:last-child .bl-ed-name{color:#96620B;background:var(--amber-soft);}
 
-  /* 교재 라인업(간결) + 더 보기 토글 + 단계별 첫 유닛 미리보기 */
+  /* 더 보기 토글 + 단계별 첫 유닛 미리보기 */
   .bl-lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;}
   .bl-chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 15px;}
   .bl-chip-k{flex:none;font-size:.74rem;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:3px 10px;}
   .bl-chip strong{font-size:1rem;color:var(--ink);letter-spacing:-0.02em;word-break:keep-all;}
   .bl-chip-v{font-size:.86rem;color:var(--muted);word-break:keep-all;}
   .bl-more-wrap{margin-top:18px;display:flex;}
+  .book-more{margin-top:clamp(20px,2.6vw,28px);display:flex;justify-content:center;}
   .bl-more-btn{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;max-width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:.95rem;font-weight:800;letter-spacing:-0.02em;cursor:pointer;transition:background-color .2s ease,transform .2s ease;}
   .bl-more-btn small{font-size:.82rem;font-weight:600;opacity:.82;}
   .bl-more-btn svg{width:16px;height:16px;transition:transform .25s ease;}
@@ -829,7 +832,7 @@
 
   /* ============ Process ============ */
   .process{background:linear-gradient(180deg,var(--ivory) 0%,#F6F4EE 100%);}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;}
   .steps::before{
     content:"";position:absolute;top:34px;left:6%;right:6%;height:2px;
     background:repeating-linear-gradient(90deg,#D9D4C8 0 8px,transparent 8px 16px);
@@ -889,6 +892,13 @@
   .plan-badge.mint{background:var(--mint);color:#04382E;box-shadow:0 10px 20px -12px rgba(20,190,156,.9);}
   .plan h3{font-size:1.14rem;margin-bottom:8px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
   .plan h3 em{font-style:normal;color:var(--cobalt);}
+  .plan h3.plan-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;
+    font-size:clamp(1.42rem,2.1vw,1.78rem);line-height:1.2;letter-spacing:-0.04em;}
+  .plan-clock{width:46px;height:46px;flex:none;color:var(--cobalt);}
+  .plan-clock.mint{color:var(--mint-deep);}
+  .plan-clock .pc-track{stroke:currentColor;opacity:.18;}
+  .plan-clock .pc-arc{stroke:currentColor;}
+  .plan-clock .pc-dot{fill:currentColor;}
   .plan-desc{font-size:.86rem;line-height:1.7;color:var(--muted);margin-bottom:4px;}
   .plan-table{margin:18px 0 16px;border-top:1px solid var(--line);}
   .plan-row{
@@ -912,11 +922,24 @@
   }
   .plan-foot strong{color:var(--ink-soft);}
   .price-notes{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    display:grid;grid-template-columns:1fr;gap:18px;
     background:var(--ivory);border:1px solid var(--line);border-radius:22px;
     padding:clamp(22px,3vw,30px);margin-bottom:30px;
   }
   .price-note{display:flex;gap:12px;align-items:flex-start;}
+  .price-note > div{min-width:0;flex:1;}
+  .price-note + .price-note{padding-top:18px;border-top:1px dashed var(--line);}
+  .pn-table-wrap{
+    margin-top:12px;border:1px solid var(--line);border-radius:14px;
+    background:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+  .pn-table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.6;color:var(--ink-soft);}
+  .pn-table th,.pn-table td{padding:10px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);word-break:keep-all;}
+  .pn-table thead th{background:var(--cobalt-soft);color:var(--cobalt-deep);font-size:.85rem;font-weight:800;letter-spacing:.06em;}
+  .pn-table tbody th{width:46%;font-weight:700;color:var(--ink);}
+  .pn-table tbody td{color:var(--ink-soft);}
+  .pn-table tbody td strong{color:var(--cobalt-deep);font-weight:800;}
+  .pn-table tbody tr:last-child th,.pn-table tbody tr:last-child td{border-bottom:0;}
   .price-note .pn-ic{
     width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
     background:#fff;color:var(--cobalt);box-shadow:var(--shadow-sm);
@@ -1148,7 +1171,7 @@
     .signature-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .sg-card:nth-child(3){grid-column:1 / -1;}
     .class-grid{grid-template-columns:1fr;}
-    .steps{grid-template-columns:repeat(2,1fr);gap:30px 18px;}
+    .steps{grid-template-columns:repeat(3,1fr);gap:24px 16px;}
     .steps::before{display:none;}
     .offer-card{grid-template-columns:1fr;}
     .faq-grid{grid-template-columns:1fr;}
@@ -1171,6 +1194,9 @@
     .value-grid{grid-template-columns:1fr;}
     .price-grid{grid-template-columns:1fr;}
     .price-notes{grid-template-columns:1fr;gap:20px;}
+    .pn-table{font-size:.9rem;}
+    .pn-table th,.pn-table td{padding:9px 11px;}
+    .pn-table tbody th{width:50%;}
     .price-promise{padding:16px 18px;font-size:.88rem;border-radius:16px;}
     .plan-row{padding:10px 0;}
     .course-grid{grid-template-columns:1fr;}

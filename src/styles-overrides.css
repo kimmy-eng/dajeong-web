@@ -64,6 +64,8 @@
   .step p{font-size:.97rem;}
   .step .step-mark{font-size:.86rem;}
   .plan h3{font-size:1.28rem;}
+  .plan h3.plan-title{font-size:clamp(1.45rem,2.1vw,1.8rem);align-items:center;}
+  .plan-clock{width:50px;height:50px;}
   .plan-desc{font-size:.97rem;}
   .plan-opt{font-size:.82rem;}
   .plan-badge{font-size:.86rem;}
@@ -73,6 +75,9 @@
   .pr-sub{font-size:.88rem;}
   .plan-foot{font-size:.9rem;}
   .price-note strong{font-size:1.08rem;}
+  .pn-table th,.pn-table td{font-size:.95rem;}
+  .pn-table thead th{font-size:.85rem;}
+  .pn-table tbody td strong{font-size:1.04rem;}
   .price-note p{font-size:.97rem;}
   .price-promise{font-size:1rem;}
   .offer-list li{font-size:1rem;}
@@ -92,6 +97,14 @@
   .mobile-bar .mb-info small{font-size:.78rem;}
   .mobile-bar .mb-info strong{font-size:.95rem;}
 
+  /* ---- 커리큘럼 설명 아래 통합 문구 (옮겨온 '성인 맞춤 콘텐츠' 헤드라인) ---- */
+  .section-head p.curriculum-sub{
+    margin-top:16px;padding:14px 20px;border-radius:16px;
+    background:var(--amber-soft);border:1px solid #F1DFC0;
+    font-size:.98rem;line-height:1.75;color:var(--ink-soft);text-align:center;word-break:keep-all;
+  }
+  .curriculum-sub strong{display:block;margin-bottom:3px;font-size:1.06rem;font-weight:800;letter-spacing:-0.03em;color:var(--ink);}
+
   /* ---- 다정 화상영어 1번 로고(낙관 '다정' + 다정 화상영어) 이미지 ---- */
   /* .brand-logo / .footer-logo 크기·흰 알약 배경은 styles.css 의 Header·Footer 규칙에 있습니다. */
 
@@ -107,7 +120,7 @@
   .study-cta .study-cta-note{font-size:.95rem;}
 
 
-  /* ---- DJ Tutor 미니노트 · 매일 아침 갱신 주제 (공용 데이터로 불러오는 목록) ---- */
+  /* ---- 다정 화상영어 미니노트 · 매일 아침 갱신 주제 (공용 데이터로 불러오는 목록) ---- */
   .tb-tab{font-size:.95rem;padding:12px 20px;}
   .tb-tabs{align-items:center;}
   .tb-tabs .tb-count{margin-left:auto;}
