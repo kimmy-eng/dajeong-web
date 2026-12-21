@@ -178,11 +178,8 @@
     .section-head p.tuition-note{font-size:.8rem;}
   }
 
-  /* ---- 커리큘럼 5장(성인 생활영어 Lv.1~Lv.2 통합) — 데스크톱에서 둘째 줄 2장은 가운데 ---- */
-  @media (min-width:1025px){
-    .course-card:nth-child(4){grid-column:2 / span 2;}
-    .course-card:nth-child(5){grid-column:4 / span 2;}
-  }
+  /* ---- 커리큘럼 6장(01~06, 06 그룹 회화 (2:1) 추가) — 6열 그리드 기본 span 2 로 3×2 대칭 배치 ---- */
+  /* (5장일 때 둘째 줄 2장을 가운데로 보내던 .course-card:nth-child(4)/(5) 규칙은 2026-12-21 제거) */
 
   /* ---- 푸터 개인정보처리방침 · 이용약관 ---- */
   .footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}

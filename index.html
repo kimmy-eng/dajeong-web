@@ -1484,11 +1484,8 @@
     .section-head p.tuition-note{font-size:.8rem;}
   }
 
-  /* ---- 커리큘럼 5장(성인 생활영어 Lv.1~Lv.2 통합) — 데스크톱에서 둘째 줄 2장은 가운데 ---- */
-  @media (min-width:1025px){
-    .course-card:nth-child(4){grid-column:2 / span 2;}
-    .course-card:nth-child(5){grid-column:4 / span 2;}
-  }
+  /* ---- 커리큘럼 6장(01~06, 06 그룹 회화 (2:1) 추가) — 6열 그리드 기본 span 2 로 3×2 대칭 배치 ---- */
+  /* (5장일 때 둘째 줄 2장을 가운데로 보내던 .course-card:nth-child(4)/(5) 규칙은 2026-12-21 제거) */
 
   /* ---- 푸터 개인정보처리방침 · 이용약관 ---- */
   .footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
@@ -1559,6 +1556,14 @@
       <path d="M4 56c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
       <circle cx="47" cy="32" r="7.5" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="3"/>
       <path d="M34 56c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-c-group" viewBox="0 0 64 64">
+      <circle cx="32" cy="19" r="8.5" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3"/>
+      <path d="M19 53c0-8.4 5.8-14 13-14s13 5.6 13 14" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="12" cy="27" r="6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.8"/>
+      <path d="M3 51c0-6.4 4.2-10.6 10-10.6 2.3 0 4.4.7 6.1 1.9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="52" cy="27" r="6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.8"/>
+      <path d="M61 51c0-6.4-4.2-10.6-10-10.6-2.3 0-4.4.7-6.1 1.9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="i-s-phone" viewBox="0 0 64 64">
       <rect x="10" y="4" width="30" height="50" rx="8" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/>
@@ -1799,7 +1804,7 @@
         <h2>레벨과 목적에 맞춰 고르는 수업</h2>
         <p>
           지금의 레벨과 목표에 맞춰 고르세요.
-          왕초보 생활영어에서 비즈니스·어학시험, 스토리북·코믹북, 영문 기사까지 성인 과정을 준비했습니다.
+          왕초보 생활영어에서 비즈니스·어학시험, 스토리북·코믹북, 영문 기사, 그룹 회화까지 성인 과정을 준비했습니다.
         </p>
         <p class="curriculum-sub">
           <strong>체계적인 수업에 성인 맞춤 콘텐츠를 더했습니다</strong>
@@ -1875,6 +1880,21 @@
           <div class="course-tags"><span>중급~고급</span><span>시사·이슈</span><span>토론·프리톡</span></div>
           <p class="course-desc">
             국내외 주요 영문 뉴스와 최신 기사를 읽고, 핵심 어휘로 내 생각을 영어로 말하는 수업입니다.
+          </p>
+        </article>
+
+        <article class="course-card" data-reveal>
+          <div class="course-top">
+            <span class="course-ic"><svg aria-hidden="true"><use href="#i-c-group"/></svg></span>
+            <span class="course-num">06</span>
+          </div>
+          <h3>그룹 회화 (2:1)</h3>
+          <p class="course-en">Group Conversation · 2:1</p>
+          <div class="course-tags"><span>가성비</span><span>부담 없는 회화</span><span>2:1 소그룹</span></div>
+          <p class="course-desc">
+            소그룹 화상 수업으로 효율적인 회화 연습과 비용 절감을 동시에 누리는 2:1 수업입니다.
+            1:1이 부담스러운 분도 지인·동료와 함께 편하게 말하며 회화 감각을 키우고,
+            가성비 좋은 비용으로 부담을 가볍게 낮췄습니다.
           </p>
         </article>
       </div>
