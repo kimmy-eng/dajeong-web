@@ -348,7 +348,7 @@
             <button type="button" class="tb-tab" data-filter="story" aria-pressed="false">스토리북</button>
             <button type="button" class="tb-tab" data-filter="comic" aria-pressed="false">코믹북</button>
             <button type="button" class="tb-tab" data-filter="purpose" aria-pressed="false">생활·비즈니스·시험</button>
-            <span class="tb-count" id="textbookCount">교재 18종</span>
+            <span class="tb-count" id="textbookCount">교재 22종</span>
           </div>
 
           <div class="tb-grid" id="textbookGrid">
@@ -1395,9 +1395,12 @@
       soonText: "이 레벨의 코믹북을 준비하고 있습니다. 새 이야기가 나오는 대로 열립니다.",
       pages: ["표지", "본문", "복습"],
       levels: [
-        { level: 1 }, { level: 2 },
+        { level: 1, slug: "comic-lv1", name: "코믹북 Level 1 · 구두장이와 꼬마 요정", forText: "가난한 구두장이 부부와 꼬마 요정들의 따뜻한 이야기" },
+        { level: 2, slug: "comic-lv2", name: "코믹북 Level 2 · 아기 돼지 삼형제", forText: "늑대를 막아 낸 세 형제의 집 짓기" },
         { level: 3, slug: "comic-lv3", name: "코믹북 Level 3 · 모비 딕", forText: "바다로 나선 이슈메일과 하얀 고래의 마지막 추격" },
+        { level: 3, slug: "comic-lv3-piper", name: "코믹북 Level 3 · 피리 부는 사나이", forText: "약속을 어긴 마을과 피리 부는 사나이의 이야기" },
         { level: 4, slug: "comic-lv4", name: "코믹북 Level 4 · 맥베스", forText: "마녀의 예언을 들은 장군의 욕망과 비극" },
+        { level: 4, slug: "comic-lv4-crusoe", name: "코믹북 Level 4 · 로빈슨 크루소", forText: "무인도에서 28년을 버틴 크루소의 모험" },
         { level: 5, slug: "comic-lv5", name: "코믹북 Level 5 · 지킬 박사와 하이드", forText: "한 사람 안에 숨은 두 얼굴, 런던의 미스터리" },
         { level: 6, slug: "comic-lv6", name: "코믹북 Level 6 · 셜록 홈즈: 붉은 머리 연맹", forText: "붉은 머리 연맹의 수수께끼를 푸는 셜록 홈즈" },
         { level: 7, slug: "comic-lv7", name: "코믹북 Level 7 · 몬테크리스토 백작", forText: "누명을 쓴 젊은 선원의 복수와 구원" }
@@ -1557,6 +1560,10 @@
     "exam-ielts": "<strong>추천 대상</strong> — IELTS Speaking Band 6.0~7.5를 목표로 하는 분. Part 2 Cue Card의 1분 메모 5칸과 Part 3 확장 질문으로 답을 길게 이어 말하는 연습을 합니다.",
     "adult-vol1": "<strong>추천 대상</strong> — 명작과 뮤지컬 장면을 영어로 읽고 감상을 말하고 싶은 분. 취미와 교양으로 영어를 이어가는 분께 맞습니다.",
     "adult-vol2": "<strong>추천 대상</strong> — 영화와 드라마로 익숙한 이야기를 영어 원문으로 읽고 싶은 분. 줄거리를 아는 이야기라 내용보다 표현에 집중할 수 있습니다.",
+    "comic-lv1": "<strong>추천 대상</strong> — 길고 어려운 원서는 아직 부담스럽고, 쉬운 이야기부터 영어로 읽어 보고 싶은 성인. 그림과 말풍선을 따라가며 구두장이와 꼬마 요정의 따뜻한 이야기를 짧은 문장으로 읽습니다.",
+    "comic-lv2": "<strong>추천 대상</strong> — 아주 짧은 문장부터 시작해 이야기 한 편을 끝까지 읽는 힘을 기르고 싶은 성인. 아기 돼지 삼형제의 이야기를 그림과 말풍선으로 따라가며 핵심 단어와 표현을 익힙니다.",
+    "comic-lv3-piper": "<strong>추천 대상</strong> — 짧은 문장은 읽지만 긴 이야기는 부담스러운 성인. 약속을 어긴 마을과 피리 부는 사나이의 이야기를 그림과 말풍선으로 따라가며, 마지막 복습 장에서 핵심 단어와 말하기 질문으로 정리합니다.",
+    "comic-lv4-crusoe": "<strong>추천 대상</strong> — 한 편의 이야기를 문장으로 읽고 느낌을 말하고 싶은 성인. 무인도에서 28년을 버틴 크루소의 모험을 4개 파트로 나눠 읽으며 인물의 감정과 선택을 영어로 말해 봅니다.",
     "comic-lv3": "<strong>추천 대상</strong> — 짧은 문장은 읽지만 긴 이야기는 부담스러운 성인. 그림과 말풍선을 따라가며 고전 명작을 한 편 끝까지 읽고, 마지막 복습 장에서 핵심 단어와 말하기 질문으로 정리합니다.",
     "comic-lv4": "<strong>추천 대상</strong> — 한 편의 이야기를 문장으로 읽고 느낌을 말하고 싶은 성인. 마녀의 예언과 선택을 그림으로 읽으며 인물의 감정과 이유를 영어로 말해 봅니다.",
     "comic-lv5": "<strong>추천 대상</strong> — 문장이 길어지고 어휘가 넓어지는 중급 성인. 한 사람의 두 얼굴을 둘러싼 미스터리를 따라가며 추론하고 근거를 들어 답합니다.",
