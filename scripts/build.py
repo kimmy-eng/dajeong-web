@@ -4,6 +4,8 @@
 src/index.template.html + src/styles.css + src/styles-overrides.css + src/sprite.svg
 + src/config.json  ->  index.html
 src/study.template.html + src/config.json       ->  study/index.html  (DJ Tutor 미니노트)
+src/privacy.template.html + src/config.json     ->  privacy/index.html (개인정보처리방침)
+src/terms.template.html + src/config.json       ->  terms/index.html   (이용약관)
 
 사용:
     python3 scripts/build.py
@@ -69,6 +71,16 @@ def main() -> None:
         study_out.parent.mkdir(parents=True, exist_ok=True)
         study_out.write_text(study_html, encoding="utf-8")
         print(f"built {study_out} ({len(study_html):,} chars)")
+
+    # 법적 고지 페이지: /privacy/ · /terms/
+    for name in ("privacy", "terms"):
+        legal_tpl = SRC / f"{name}.template.html"
+        if legal_tpl.exists():
+            legal_html = apply_replacements(legal_tpl.read_text(encoding="utf-8"), repl, f"{name}/index.html")
+            legal_out = ROOT / name / "index.html"
+            legal_out.parent.mkdir(parents=True, exist_ok=True)
+            legal_out.write_text(legal_html, encoding="utf-8")
+            print(f"built {legal_out} ({len(legal_html):,} chars)")
 
 
 if __name__ == "__main__":

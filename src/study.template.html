@@ -237,6 +237,9 @@
   .footer-info{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15.5px;color:#8FA2B8;line-height:1.8;}
   .footer-info strong{color:#C8D6E6;}
   .footer-info a{color:#C8D6E6;text-decoration:underline;text-underline-offset:3px;}
+  .footer-legal{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;}
+  .footer-legal a{color:#DCE7F3;font-weight:800;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;}
+  .footer-legal a:hover{color:#fff;}
   .footer-bottom{border-top:1px solid rgba(255,255,255,.09);padding-top:12px;font-size:15px;color:#7689A0;}
 
   /* ---------- Topbar (learn / quiz) ---------- */
@@ -665,6 +668,10 @@
           <span>통신판매업신고 : {{BIZ_MAIL_ORDER_NO}}</span>
           <span>전화 : <a href="tel:{{PHONE_TEL}}">{{PHONE_DISPLAY}}</a></span>
           <span>이메일 : <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></span>
+        </div>
+        <div class="footer-legal">
+          <a href="/privacy/">개인정보처리방침</a>
+          <a href="/terms/">이용약관</a>
         </div>
         <p class="footer-bottom">{{BIZ_COPYRIGHT}}</p>
       </div>
