@@ -14,7 +14,7 @@
 | `/study/` (`study/index.html`) | **DJ Tutor 미니노트** — 매일 아침 갱신되는 주제 7개(성인용 필터 적용)를 실시간으로 읽는 학습 페이지 (빌드 결과물) |
 | `/privacy/` (`privacy/index.html`) | 개인정보처리방침 (빌드 결과물) |
 | `/terms/` (`terms/index.html`) | 이용약관 — 4주 횟수제·변경·보강 규정 포함 (빌드 결과물) |
-| `/assets/textbooks/*.webp` | 성인 교재 표지·첫 단원 맛보기 이미지 7종 |
+| `/assets/textbooks/*.webp` | 교재·스토리북·코믹북 표지·첫 단원 맛보기 이미지 |
 | `/assets/brand/*` | 다정 화상영어 홈페이지 로고(`dajeong-logo-horizontal.*`)와 DJ Tutor 미니노트 로고(`djtutor-logo-horizontal.*`)·낙관 엠블럼·파비콘·애플터치 아이콘 |
 
 ### 소스 (`src/`)
@@ -62,13 +62,13 @@ python3 scripts/build.py
 ### 교재 라인업과 단계별 첫 유닛 미리보기 (`src/index.template.html`)
 
 - `#curriculum` 안의 교재 소개(`#books`)는 **라인업만 간결하게** 보여 줍니다(`.bl-lineup` — 생활영어, 비즈니스, 어학시험, 스토리북, 코믹북 5종 칩).
-- `더 보기` 버튼(`#textbookMoreBtn`)을 누르면 `#textbookPreview` 가 열리며, **하나의 통합 탭**(`전체 / 스토리북 / 코믹북 / 생활·비즈니스·시험`)과 **하나의 카드 그리드**(`#textbookGrid`, 실제 이미지가 있는 교재 15종)로 첫 유닛을 보여 줍니다. 카드를 누르면 `#tbModal` 로 크게 봅니다.
+- `더 보기` 버튼(`#textbookMoreBtn`)을 누르면 `#textbookPreview` 가 열리며, **하나의 통합 탭**(`전체 / 스토리북 / 코믹북 / 생활·비즈니스·시험`)과 **하나의 카드 그리드**(`#textbookGrid`, 실제 이미지가 있는 교재 18종)로 첫 유닛을 보여 줍니다. 카드를 누르면 `#tbModal` 로 크게 봅니다.
 
 ### 교재 미리보기 데이터 (`src/index.template.html`)
 
-- `LEVEL_BOOKS` 상수표 한 곳에서 스토리북·코믹북을 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다. 지금 열린 카드는 스토리북 5권(Level 1·2·6·7) + 코믹북 5권(Level 3~7)이고, 목적별 카드 5종(성인 생활영어 Lv.1~Lv.2 통합 1종, 비즈니스 Lv.1~3, 어학시험)과 함께 한 그리드에 표시됩니다. (2026-12-20 정식 코믹북 L3~L7 오픈 — 기존 Level 4 시범본 카드는 정식 L4 맥베스의 중립 표지로 교체했습니다.)
+- `LEVEL_BOOKS` 상수표 한 곳에서 스토리북·코믹북을 관리합니다. 화면에는 **Level 1 ~ Level 7** 만 보여 주고 내부 단계 숫자·타사 교재명은 쓰지 않습니다. 지금 열린 카드는 스토리북 5권(Level 1·2·6·7, Level 7은 두 권이라 제목 `스토리북 Level 7` / `스토리북 Level 7 (2)`) + 코믹북 5권(Level 3~7)이고, 목적별 카드 8종(성인 생활영어 Lv.1·Lv.2 2종, 비즈니스 Lv.1~3, 어학시험 OPIc·토익스피킹·IELTS 3종)과 함께 한 그리드에 표시됩니다(총 18종). 카드 배지·제목·하단 링크(`첫 단원 맛보기`)는 같은 규칙으로 통일했습니다. (2026-12-20 정식 코믹북 L3~L7 오픈 — 기존 Level 4 시범본 카드는 정식 L4 맥베스의 중립 표지로 교체했습니다.)
 - "준비 중" 카드는 만들지 않고 그리드 아래 한 줄 안내 바(`.lv-more` — `🔜 Level 1~7 신간 스토리북·코믹북이 계속 추가됩니다`)로만 알립니다. 새 레벨 이미지가 들어오면 `LV_AUTO` 가 `lvBuild()` 를 다시 불러 카드가 자동으로 추가됩니다(레벨 순 정렬, 탭 필터 유지).
-- 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315). 성인 생활영어 통합 카드(`data-tb="every"`)는 `data-pages`·`data-srcs`로 Lv.1 3장 + Lv.2 3장(총 6장)을 직접 지정합니다.
+- 카드 이미지: `assets/textbooks/{slug}-1..3.webp`(1280×720) 와 카드용 `{slug}-1-sm.webp` / `{slug}-2-sm.webp`(560×315). 성인 생활영어는 `every-lv1`·`every-lv2` 카드로 분리해 각각 `every-lv1-1..3.webp`·`every-lv2-1..3.webp`를 그대로 씁니다. 어학시험은 시험별 카드(`exam-opic`·`exam-toeic`·`exam-ielts`)로 분리했고, `data-srcs`가 `exam-1.webp`(교재 소개) + 해당 시험 첫 단원(`exam-2.webp` OPIc / `exam-3.webp` 토익스피킹 / `exam-4.webp` IELTS) 순서입니다. `exam-4.webp`·`exam-4-sm.webp`·`exam-3-sm.webp`는 `MoreTalk_Exam_Preview_4.png`·`_3.png`(원본 PDF 4쪽 IELTS·3쪽 TOEIC Speaking)에서 만들었습니다.
 - 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
 - 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북 시범본은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png`, 정식 코믹북 L3~L7 은 `work/comicbook/neutralize_2026-12-20.py` 로 원본 PDF 의 브랜드 영역(표지 워드마크·헤더·꼬리말)만 지운 `work/comicbook/neutral_l3_l7/<slug>/p01·02·13.png` 에서 뽑았습니다.
 - 수강료 상단(`#pricing .section-head`): 1줄 안내 + 3열 표(`.tuition-table` — 수업 횟수 | 4주 총 횟수 | 변경·보강) + 1줄 안내(`.tuition-note`). 값: 주1회→4회→1회, 주2회→8회→2회, 주3회→12회→3회, 주5회→20회→4회. 스타일은 `src/styles-overrides.css` 끝에 있습니다.
