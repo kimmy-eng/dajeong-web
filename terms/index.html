@@ -92,6 +92,49 @@
   .legal-meta{font-size:1rem;}
   .legal-card p,.legal-card li{color:#33435A;}
   @media (max-width:640px){body{font-size:18px;}}
+
+  /* 제9조 학습비 반환기준 표 */
+  .refund-wrap{margin:16px 0 16px;border:1px solid var(--line-cool);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);}
+  .legal-card .refund-table{width:100%;border-collapse:collapse;margin:0;font-size:.95rem;line-height:1.66;background:#fff;}
+  .refund-table caption{caption-side:top;text-align:left;padding:16px 18px 14px;background:#fff;border-bottom:1px solid var(--line-cool);}
+  .refund-table caption strong{display:block;font-size:1.08rem;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.4;}
+  .refund-table caption span{display:block;margin-top:3px;font-size:.86rem;font-weight:700;color:var(--muted);letter-spacing:0;}
+  .refund-table col.rt-c1{width:20%;}
+  .refund-table col.rt-c2{width:17%;}
+  .refund-table col.rt-c3{width:27%;}
+  .refund-table col.rt-c4{width:36%;}
+  .legal-card .refund-table th,.legal-card .refund-table td{border:1px solid var(--line-cool);padding:13px 15px;text-align:left;vertical-align:middle;word-break:keep-all;}
+  .legal-card .refund-table thead th{background:var(--cobalt-soft);color:var(--ink);font-weight:900;text-align:center;white-space:normal;border-bottom:2px solid #C7D5FA;}
+  .legal-card .refund-table tbody th{white-space:normal;font-weight:800;color:var(--ink);background:#FBFCFE;}
+  .legal-card .refund-table .g-cell{background:#F2F6FD;}
+  .legal-card .refund-table .s-cell{background:#F8FAFE;}
+  .legal-card .refund-table td{color:#33435A;}
+  .legal-card .refund-table td.rt-date{font-weight:700;color:var(--ink);}
+  .legal-card .refund-table tr.rt-alt td{background:#FAFCFF;}
+  .legal-card .refund-table tr.rt-note-row th,.legal-card .refund-table tr.rt-note-row td{background:#FBF8F1;border-top:2px solid var(--line);color:#4A5668;font-size:.94rem;font-weight:600;}
+  .legal-card .refund-table tr.rt-note-row th{font-weight:800;color:#7A5F2A;}
+  .refund-table .m-group,.refund-table .rt-label{display:none;}
+  .refund-table .mg-main,.refund-table .mg-sub{display:block;}
+  .refund-table .mg-sub{margin-top:1px;font-weight:700;}
+  @media (max-width:720px){
+    .refund-wrap{border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;margin:14px 0;}
+    .legal-card .refund-table{display:block;width:100%;margin:0;font-size:.95rem;background:transparent;}
+    .refund-table colgroup{display:none;}
+    .refund-table caption{display:block;padding:13px 15px 12px;background:var(--cobalt-soft);border:1px solid #D5E0FA;border-radius:14px;margin-bottom:10px;}
+    .refund-table caption strong{font-size:1.04rem;}
+    .refund-table thead{display:none;}
+    .refund-table tbody{display:flex;flex-direction:column;gap:10px;}
+    .legal-card .refund-table tr{display:block;background:#fff;border:1px solid var(--line-cool);border-radius:14px;padding:13px 15px 14px;box-shadow:var(--shadow-sm);}
+    .legal-card .refund-table th.g-cell,.legal-card .refund-table th.s-cell{display:none;}
+    .legal-card .refund-table td{display:block;border:0;padding:0;background:transparent !important;}
+    .refund-table .m-group{display:block;margin:0 0 10px;padding:6px 10px;background:var(--cobalt-soft);border-radius:8px;font-size:.8rem;font-weight:800;line-height:1.5;color:var(--cobalt-deep);word-break:keep-all;}
+    .refund-table .rt-label{display:block;margin:0 0 1px;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--muted);line-height:1.5;}
+    .legal-card .refund-table td.rt-date{font-size:1.02rem;font-weight:800;color:var(--ink);line-height:1.6;}
+    .legal-card .refund-table td.rt-amt{margin-top:10px;padding-top:10px !important;border-top:1px dashed var(--line) !important;}
+    .legal-card .refund-table tr.rt-note-row{background:#FBF8F1;border-color:#EFE4CF;}
+    .legal-card .refund-table tr.rt-note-row th{display:block;border:0;padding:0;margin-bottom:4px;background:transparent;font-size:.8rem;font-weight:800;color:#7A5F2A;}
+    .legal-card .refund-table tr.rt-note-row td{display:block;border:0;padding:0;background:transparent;font-size:.92rem;font-weight:600;color:#4A5668;}
+  }
 </style>
 </head>
 <body>
@@ -207,7 +250,54 @@
         <li>환불 금액은 「평생교육법」, 「전자상거래 등에서의 소비자보호에 관한 법률」 및 공정거래위원회 「소비자분쟁해결기준」 등 관계 법령에 따라 산정하며, 이미 진행된 수업은 해당 회차를 공제한 후 잔여 수업을 기준으로 환급합니다.</li>
         <li>이미 진행된 수업에 대해서는 환불이 제한될 수 있습니다.</li>
       </ol>
-      <p class="legal-note">환불 산정 기준의 세부 사항은 관계 법령 및 회사의 별도 안내에 따릅니다. 환불 문의는 카카오톡 채널 또는 전화로 접수해 주세요.</p>
+      <div class="refund-wrap">
+        <table class="refund-table">
+          <caption><strong>학습비 반환기준</strong><span>「평생교육법 시행령」 제23조 제1항 관련</span></caption>
+          <colgroup><col class="rt-c1"><col class="rt-c2"><col class="rt-c3"><col class="rt-c4"></colgroup>
+          <thead>
+            <tr><th colspan="2" scope="col">구분</th><th scope="col">반환사유 발생일</th><th scope="col">반환금액</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th colspan="2" class="g-cell" scope="rowgroup">1. 제23조 제1항 제1호 및 제2호에 따른 반환사유의 경우</th>
+              <td class="rt-date"><span class="m-group">1. 제23조 제1항 제1호 및 제2호에 따른 반환사유의 경우</span><span class="rt-label">반환사유 발생일</span>수업을 할 수 없거나, 수업장소를 제공할 수 없게 된 날</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>이미 낸 학습비를 일할 계산한 금액</td>
+            </tr>
+            <tr>
+              <th rowspan="6" class="g-cell" scope="rowgroup">2. 제23조 제1항 제3호의 반환사유에 따른 경우</th>
+              <th rowspan="4" class="s-cell" scope="rowgroup">가. 학습비 징수기간이 1개월 이내인 경우</th>
+              <td class="rt-date"><span class="m-group"><span class="mg-main">2. 제23조 제1항 제3호의 반환사유에 따른 경우</span><span class="mg-sub">가. 학습비 징수기간이 1개월 이내인 경우</span></span><span class="rt-label">반환사유 발생일</span>수업시작 전</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>이미 낸 학습비 전액</td>
+            </tr>
+            <tr>
+              <td class="rt-date"><span class="rt-label">반환사유 발생일</span>총수업시간의 1/3이 지나기 전</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>이미 낸 학습비의 2/3 해당액</td>
+            </tr>
+            <tr>
+              <td class="rt-date"><span class="rt-label">반환사유 발생일</span>총수업시간의 1/2이 지나기 전</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>이미 낸 학습비의 1/2 해당액</td>
+            </tr>
+            <tr>
+              <td class="rt-date"><span class="rt-label">반환사유 발생일</span>총수업시간의 1/2이 지난 후</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>반환하지 아니함</td>
+            </tr>
+            <tr class="rt-alt">
+              <th rowspan="2" class="s-cell" scope="rowgroup">나. 학습비 징수기간이 1개월을 초과하는 경우</th>
+              <td class="rt-date"><span class="m-group"><span class="mg-main">2. 제23조 제1항 제3호의 반환사유에 따른 경우</span><span class="mg-sub">나. 학습비 징수기간이 1개월을 초과하는 경우</span></span><span class="rt-label">반환사유 발생일</span>수업시작 전</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>이미 낸 학습비 전액</td>
+            </tr>
+            <tr class="rt-alt">
+              <td class="rt-date"><span class="rt-label">반환사유 발생일</span>수업시작 후</td>
+              <td class="rt-amt"><span class="rt-label">반환금액</span>반환사유가 발생한 그 달의 반환 대상 학습비(학습비 징수기간이 1개월 이내인 경우에 준하여 산출된 학습비를 말한다)와 나머지 달의 학습비 전액을 합산한 금액</td>
+            </tr>
+            <tr class="rt-note-row">
+              <th colspan="2" scope="row">비고</th>
+              <td colspan="2">총수업시간은 학습비 징수기간 중의 총수업시간을 말하며, 반환금액의 산정은 반환사유가 발생한 날까지 경과된 수업시간을 기준으로 한다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legal-note">학습비 반환 기준은 위 표와 같으며, 그 밖의 세부 사항은 관계 법령 및 회사의 별도 안내에 따릅니다. 환불 문의는 카카오톡 채널 또는 전화로 접수해 주세요.</p>
     </section>
 
     <section>
