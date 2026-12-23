@@ -17,7 +17,5 @@
   "biz_mail_order_no": "제2026-서울송파-0743호",
   "biz_copyright": "Copyright ⓒ DJ Tutor (다정 원격평생교육원), All Rights Reserved.",
   "study_data_url": "https://www.moretalk.co.kr/study/sets/topics.json",
-  "study_adult_exclude_ids": [
-    "junior"
-  ]
+  "study_adult_exclude_ids": []
 }
