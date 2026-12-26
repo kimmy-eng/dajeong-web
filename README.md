@@ -72,6 +72,7 @@ python3 scripts/build.py
 - 빈 레벨에 새 자료를 넣을 때: `assets/textbooks/lv-story-{level}-1..3.webp`, `lv-story-{level}-1..2-sm.webp`(코믹북은 `lv-comic-...`) 이름으로 이미지만 바꿔 넣으면 새로고침하는 순간 카드가 열립니다. 빈 레벨 자리에는 1×1 자리표시용 `lv-{kind}-{level}-1-sm.webp` 가 들어 있습니다(404 방지).
 - 교재 이미지는 모두 **브랜드 무표기(중립) 판**입니다 — 성인 스토리북은 `downloads/Adult_Story_Book_Vol*_4Part_Neutral_Preview_*.png`, 코믹북 시범본은 `work/comicbook/build_neutral.py` 로 만든 `downloads/ComicBook_Vol1_Story1_Neutral_Preview_*.png`, 정식 코믹북 9권(L1~L7 · 2026-12-21 수령본)은 `work/comicbook/neutralize_2026-12-21.py` 로 원본 PDF 의 브랜드 영역(표지 워드마크·헤더·꼬리말, L2·L3 표지 작가 줄의 `MoreTalk Comic Book`)만 지운 `work/comicbook/neutral_9_2026_12_21/<slug>/pXX.png` 에서 뽑았습니다(표지·p2·마지막 Review 쪽).
 - 2026-12-26: 비즈니스 Lv.1 카드(`business-lv1`)를 4쪽 시범본에서 **10유닛 완본(12쪽) 중립 미리보기**로 교체했습니다 — `business-lv1-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/biz-lv1/deploy/make_biz_assets.py` 가 `work/biz-lv1/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다.
+- 2026-12-26(Lv.2): 비즈니스 Lv.2 카드(`business-lv2`)를 4쪽 시범본에서 **10유닛 완본(12쪽) 중립 미리보기**로 교체했습니다 — `business-lv2-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/biz-lv2/deploy/make_biz_assets.py` 가 `work/biz-lv2/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다.
 - 수강료 상단(`#pricing .section-head`): 1줄 안내 + 3열 표(`.tuition-table` — 수업 횟수 | 4주 총 횟수 | 변경·보강) + 1줄 안내(`.tuition-note`). 값: 주1회→4회→1회, 주2회→8회→2회, 주3회→12회→3회, 주5회→20회→4회. 스타일은 `src/styles-overrides.css` 끝에 있습니다.
 
 ### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
