@@ -74,6 +74,7 @@ python3 scripts/build.py
 - 2026-12-26: 비즈니스 Lv.1 카드(`business-lv1`)를 4쪽 시범본에서 **10유닛 완본(12쪽) 중립 미리보기**로 교체했습니다 — `business-lv1-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/biz-lv1/deploy/make_biz_assets.py` 가 `work/biz-lv1/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다.
 - 2026-12-26(Lv.2): 비즈니스 Lv.2 카드(`business-lv2`)를 4쪽 시범본에서 **10유닛 완본(12쪽) 중립 미리보기**로 교체했습니다 — `business-lv2-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/biz-lv2/deploy/make_biz_assets.py` 가 `work/biz-lv2/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다.
 - 2026-12-26(Lv.3): 비즈니스 Lv.3 카드(`business-lv3`)를 4쪽 시범본에서 **10유닛 완본(12쪽) 중립 미리보기**로 교체했습니다 — `business-lv3-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/biz-lv3/deploy/make_biz_assets.py` 가 `work/biz-lv3/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다.
+- 2026-12-26(생활영어 Lv.3): 성인 생활영어 Lv.3 카드(`every-lv3`)를 새로 추가했습니다 — `every-lv3-1..3.webp` = 표지(1쪽) / Unit 1(2쪽) / Unit 10(11쪽), `data-pages="표지|첫 단원|한 장 더"`. 중립 이미지는 `work/adult-lv3/deploy/make_adult_assets.py` 가 `work/adult-lv3/textbook.html` 에서 로고·`MORE TALK`·꼬리말 브랜드 표기만 지워 다시 렌더합니다. 교재 카드 22 → 23종(목적별 9 + 레벨 14), 과정 소개 문구 성인 생활영어 Lv.1~Lv.3.
 - 수강료 상단(`#pricing .section-head`): 1줄 안내 + 3열 표(`.tuition-table` — 수업 횟수 | 4주 총 횟수 | 변경·보강) + 1줄 안내(`.tuition-note`). 값: 주1회→4회→1회, 주2회→8회→2회, 주3회→12회→3회, 주5회→20회→4회. 스타일은 `src/styles-overrides.css` 끝에 있습니다.
 
 ### DJ Tutor 미니노트 — 매일 갱신 주제 (공용 데이터)
