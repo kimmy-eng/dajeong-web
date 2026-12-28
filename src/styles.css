@@ -627,7 +627,13 @@
     display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;
     padding:11px clamp(14px,2vw,22px);background:#fff;border-top:1px solid var(--line-cool);
   }
-  .tb-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;}
+  .tb-pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-width:0;}
+  .tb-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-width:0;}
+  .tb-counter{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:54px;padding:0 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink);
+    font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;
+  }
   .tb-zoom{
     display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
     background:var(--ivory);border:1px solid var(--line);
@@ -677,8 +683,12 @@
     .tb-stage img{max-height:46vh;border-radius:9px;}
     .tb-nav{width:36px;height:36px;}
     .tb-pager{padding:8px 10px;gap:6px;}
+    .tb-pages{gap:6px;}
     .tb-dots{gap:6px;}
-    .tb-dot{padding:6px 11px;font-size:.8rem;}
+    /* 모바일에서는 페이지 라벨을 숫자 도트로 — 5~6장도 한 줄에 다 보이게 */
+    .tb-dot{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0;}
+    .tb-dot::before{content:attr(data-idx);font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;}
+    .tb-counter{height:28px;min-width:46px;padding:0 10px;font-size:.78rem;}
     .tb-zoom-btn{width:34px;height:34px;font-size:1.3rem;}
     .tb-zoom-pct{min-width:54px;height:34px;font-size:.82rem;}
     .tb-dialog-foot .btn{width:100%;justify-content:center;}
